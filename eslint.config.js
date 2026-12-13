@@ -33,7 +33,13 @@ export default tseslint.config(
         'warn',
         {
           allowConstantExport: true,
-          allowExportNames: ['buttonVariants', 'badgeVariants', 'cardVariants', 'useToast'],
+          allowExportNames: [
+            'buttonVariants',
+            'badgeVariants',
+            'cardVariants',
+            'useToast',
+            'useProfile',
+          ],
         },
       ],
       '@typescript-eslint/no-unused-vars': [
