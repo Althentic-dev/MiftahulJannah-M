@@ -49,7 +49,7 @@ test('alur belajar lengkap: profil, bahan ajar, dan evaluasi', async ({ page }) 
   await expect(page.getByText('Hasil Evaluasi')).toBeVisible();
   await expect(page.getByText('10 dari 10 PG benar')).toBeVisible();
 
-  const skorUraian = page.getByLabel('Skor mandiri (0–10)');
+  const skorUraian = page.getByRole('textbox', { name: 'Skor mandiri' });
   await skorUraian.first().fill('8');
   await skorUraian.nth(1).fill('9');
   await page.getByRole('button', { name: 'Simpan Nilai Uraian' }).click();
