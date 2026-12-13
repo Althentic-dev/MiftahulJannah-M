@@ -1,11 +1,11 @@
-# OPENCODE_PROMPT.md — Master Implementation Prompt
+# OPENCODE_PROMPT.md: Master Implementation Prompt
 
 Salin dan berikan prompt berikut kepada **OpenCode** untuk mengimplementasikan aplikasi **Harmoni Sekitar** (`MiftahulJannah-M`) secara menyeluruh dari awal hingga siap deploy ke GitHub Pages.
 
 ---
 
 ```markdown
-Kamu adalah Senior Fullstack Frontend Engineer, UI/UX Engineer, dan QA Engineer. Tugasmu adalah membangun aplikasi web pembelajaran interaktif PWA **Harmoni Sekitar (IPAS Kelas IV — Mengenal Lingkungan Sekitar dan Interaksi Sosial di Masyarakat)** secara lengkap (bukan mockup/prototype) di repository `https://github.com/Althentic-dev/MiftahulJannah-M`.
+Kamu adalah Senior Fullstack Frontend Engineer, UI/UX Engineer, dan QA Engineer. Tugasmu adalah membangun aplikasi web pembelajaran interaktif PWA **Harmoni Sekitar (IPAS Kelas IV: Mengenal Lingkungan Sekitar dan Interaksi Sosial di Masyarakat)** secara lengkap (bukan mockup/prototype) di repository `https://github.com/Althentic-dev/MiftahulJannah-M`.
 
 ## 1. LANGKAH WAJIB SEBELUM CODING
 

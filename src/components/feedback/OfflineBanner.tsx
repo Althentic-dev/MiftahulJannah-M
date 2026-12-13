@@ -13,7 +13,7 @@ export function OfflineBanner() {
     >
       <WifiOff className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
       <span>
-        Mode Offline Aktif — Semua tugasmu tetap tersimpan aman di perangkat ini.
+        Mode Offline Aktif. Semua tugasmu tetap tersimpan aman di perangkat ini.
       </span>
     </div>
   );

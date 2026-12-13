@@ -1,4 +1,4 @@
-# WORKFLOW.md — Alur Pengguna, Data, Pengembangan & Deployment
+# WORKFLOW.md: Alur Pengguna, Data, Pengembangan & Deployment
 
 **Nama Aplikasi:** Harmoni Sekitar (IPAS Kelas IV)  
 **Repository:** `https://github.com/Althentic-dev/MiftahulJannah-M`  

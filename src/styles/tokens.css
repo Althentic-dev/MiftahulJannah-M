@@ -28,13 +28,13 @@
   --color-text-inverse: #ffffff;
 
   /* === Semantic Colors (Tanpa Hijau) === */
-  --color-positive: #4f46e5; /* Indigo — Selesai / Benar / Asosiatif */
+  --color-positive: #4f46e5; /* Indigo: Selesai / Benar / Asosiatif */
   --color-positive-bg: #eef2ff;
-  --color-warning: #d97706; /* Amber — Perhatian / Offline / Biasa */
+  --color-warning: #d97706; /* Amber: Perhatian / Offline / Biasa */
   --color-warning-bg: #fef3c7;
-  --color-danger: #dc2626; /* Crimson — Salah / Disosiatif / Error */
+  --color-danger: #dc2626; /* Crimson: Salah / Disosiatif / Error */
   --color-danger-bg: #fee2e2;
-  --color-info: #0284c7; /* Cerulean — Informasi / Petunjuk */
+  --color-info: #0284c7; /* Cerulean: Informasi / Petunjuk */
   --color-info-bg: #e0f2fe;
 
   /* === Typography === */

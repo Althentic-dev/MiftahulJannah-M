@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Arsitektur Sistem & Teknis
+# ARCHITECTURE.md: Arsitektur Sistem & Teknis
 
 **Nama Aplikasi:** Harmoni Sekitar (IPAS Kelas IV)  
 **Repository:** `https://github.com/Althentic-dev/MiftahulJannah-M`  
@@ -128,7 +128,7 @@ Konfigurasi `vite-plugin-pwa` menggunakan strategi **GenerateSW (Workbox)**:
 - **`registerType: 'autoUpdate'` (atau prompt pembaruan ramah pengguna via Toast)** agar pembaruan konten selalu sinkron saat online.
 - **Precache:** Seluruh bundle JS, CSS, `index.html`, font lokal/aset, dan ikon PWA di-precache saat instalasi Service Worker.
 - **Manifest (`manifest.webmanifest`):**
-  - `name`: `Harmoni Sekitar — IPAS Kelas IV`
+  - `name`: `Harmoni Sekitar: IPAS Kelas IV`
   - `short_name`: `Harmoni Sekitar`
   - `theme_color`: `#312E81` (Deep Indigo)
   - `background_color`: `#FDFBF7` (Warm Alabaster)
