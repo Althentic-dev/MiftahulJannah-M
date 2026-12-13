@@ -3,6 +3,24 @@
 Semua perubahan penting pada proyek ini didokumentasikan di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [2.0.0] - 2026-12-13
+
+### Added
+
+- Media Digital: hub permainan, Roda Putar Interaksi, Detektif Interaksi, Cocokkan Pasangan, koleksi bintang dan lencana, sertifikat pencapaian yang dapat dicetak, serta toggle suara.
+- Progres game per profil pada tabel `gameProgress` (Dexie v3) yang ikut dalam backup JSON.
+- CTA pemasangan PWA, estimasi penyimpanan perangkat, permintaan penyimpanan permanen, dan komponen NumberStepper.
+
+### Changed
+
+- LKPD digital dipensiunkan dari aplikasi. Rilis terakhir yang memuat LKPD adalah v1.0.1; titik revert disimpan pada tag `archive/pre-lkpd-removal`.
+- Skema backup naik ke versi 2 dan tetap menerima backup versi 1 lama; impor dibatasi maksimal 5 MB.
+
+### Removed
+
+- Halaman, rute, data, dan penskoran LKPD 1, LKPD 2, dan LKPD 3 beserta test terkait.
+- Tabel `lkpd1Submissions`, `lkpd2Submissions`, dan `lkpd3Posters` dari database lokal.
+
 ## [1.0.0] - 2026-12-13
 
 Rilis stabil pertama.
