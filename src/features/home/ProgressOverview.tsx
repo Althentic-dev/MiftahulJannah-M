@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, BookOpen, Target, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, Gamepad2, Target, type LucideIcon } from 'lucide-react';
 import { db } from '@/db/database';
 import { skenarioPertemuan1, skenarioPertemuan2 } from '@/data/modul';
+import { MAX_TOTAL_STARS, sumStars } from '@/lib/games';
 import { Badge, type BadgeProps } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -57,11 +58,12 @@ function ProgressCard({
 
 export function ProgressOverview({ profileId }: { profileId: string }) {
   const data = useLiveQuery(async () => {
-    const [progress, attempts] = await Promise.all([
+    const [progress, attempts, gameProgress] = await Promise.all([
       db.pertemuanProgress.where('profileId').equals(profileId).toArray(),
       db.evaluasiAttempts.where('profileId').equals(profileId).toArray(),
+      db.gameProgress.where('profileId').equals(profileId).toArray(),
     ]);
-    return { progress, attempts };
+    return { progress, attempts, gameProgress };
   }, [profileId]);
 
   if (!data) {
@@ -81,6 +83,7 @@ export function ProgressOverview({ profileId }: { profileId: string }) {
   const bestScore = data.attempts.length
     ? Math.max(...data.attempts.map((attempt) => attempt.nilaiAkhir))
     : null;
+  const totalStars = sumStars(data.gameProgress);
 
   const progressState = (done: number, total: number) => {
     if (done >= total) return { badge: 'Selesai', variant: 'indigo' as const };
@@ -119,6 +122,16 @@ export function ProgressOverview({ profileId }: { profileId: string }) {
           detail={`${p2Done} dari ${skenarioPertemuan2.length} langkah`}
           badge={p2.badge}
           badgeVariant={p2.variant}
+        />
+        <ProgressCard
+          to="/media"
+          label="Media Digital"
+          icon={Gamepad2}
+          value={totalStars}
+          max={MAX_TOTAL_STARS}
+          detail={`${totalStars} dari ${MAX_TOTAL_STARS} bintang`}
+          badge={totalStars > 0 ? 'Ada bintang' : 'Belum'}
+          badgeVariant={totalStars > 0 ? 'terracotta' : 'neutral'}
         />
         <ProgressCard
           to="/evaluasi"

@@ -15,6 +15,7 @@ const emptyData = {
   evaluasiAttempts: [],
   refleksiEntries: [],
   guruAssessments: [],
+  gameProgress: [],
 };
 
 const validPayload = {
@@ -114,11 +115,22 @@ describe('siklus ekspor & impor backup', () => {
       jawaban: 'Saya melihat sungai dan pasar.',
       updatedAt: new Date().toISOString(),
     });
+    await db.gameProgress.add({
+      id: `game_${profile.id}_matching`,
+      profileId: profile.id,
+      gameKey: 'matching',
+      bestStars: 3,
+      bestScore: 100,
+      plays: 1,
+      lastPlayedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
 
     const payload = await buildBackup();
     expect(payload.version).toBe(2);
     expect(payload.data.profiles).toHaveLength(1);
     expect(payload.data.pemantikAnswers).toHaveLength(1);
+    expect(payload.data.gameProgress).toHaveLength(1);
     expect(BackupPayloadSchema.safeParse(payload).success).toBe(true);
 
     await db.profiles.clear();
@@ -127,6 +139,7 @@ describe('siklus ekspor & impor backup', () => {
     const summary = await importBackup(payload, 'replace');
     expect(summary.counts.profiles).toBe(1);
     expect(summary.counts.pemantikAnswers).toBe(1);
+    expect(summary.counts.gameProgress).toBe(1);
 
     const restored = await db.profiles.get(profile.id);
     expect(restored).toMatchObject({ namaSiswa: 'Siti Rahma', kelas: 'IV' });

@@ -86,6 +86,19 @@ export interface GuruAssessment {
   updatedAt: string;
 }
 
+export type GameKey = 'wheel' | 'detective' | 'matching';
+
+export interface GameProgress {
+  id: string; // `game_${profileId}_${gameKey}`
+  profileId: string;
+  gameKey: GameKey;
+  bestStars: number; // 0..3
+  bestScore: number; // 0..100
+  plays: number;
+  lastPlayedAt: string;
+  updatedAt: string;
+}
+
 export class HarmoniSekitarDB extends Dexie {
   profiles!: Table<StudentProfile, string>;
   pemantikAnswers!: Table<PemantikAnswer, string>;
@@ -93,6 +106,7 @@ export class HarmoniSekitarDB extends Dexie {
   evaluasiAttempts!: Table<EvaluasiAttempt, string>;
   refleksiEntries!: Table<RefleksiEntry, string>;
   guruAssessments!: Table<GuruAssessment, string>;
+  gameProgress!: Table<GameProgress, string>;
 
   constructor() {
     super('HarmoniSekitarDB');
@@ -112,6 +126,10 @@ export class HarmoniSekitarDB extends Dexie {
       lkpd1Submissions: null,
       lkpd2Submissions: null,
       lkpd3Posters: null,
+    });
+    // v3: Media Digital (bintang mini-game) ditambahkan.
+    this.version(3).stores({
+      gameProgress: 'id, profileId, gameKey, [profileId+gameKey], bestStars, updatedAt',
     });
   }
 }

@@ -5,6 +5,10 @@ import NotFoundPage from '@/app/NotFoundPage';
 
 const BerandaPage = lazy(() => import('@/features/home/BerandaPage'));
 const BelajarPage = lazy(() => import('@/features/belajar/BelajarPage'));
+const MediaHubPage = lazy(() => import('@/features/media/MediaHubPage'));
+const MatchingGamePage = lazy(() => import('@/features/media/MatchingGamePage'));
+const StarCollectionPage = lazy(() => import('@/features/media/StarCollectionPage'));
+const CertificatePage = lazy(() => import('@/features/media/CertificatePage'));
 const EvaluasiPage = lazy(() => import('@/features/evaluasi/EvaluasiPage'));
 const RefleksiPage = lazy(() => import('@/features/refleksi/RefleksiPage'));
 const GuruPage = lazy(() => import('@/features/guru/GuruPage'));
@@ -16,6 +20,12 @@ export function AppRoutes() {
       <Route element={<AppShell />}>
         <Route index element={<BerandaPage />} />
         <Route path="belajar" element={<BelajarPage />} />
+        <Route path="media">
+          <Route index element={<MediaHubPage />} />
+          <Route path="game/matching" element={<MatchingGamePage />} />
+          <Route path="bintang" element={<StarCollectionPage />} />
+          <Route path="sertifikat" element={<CertificatePage />} />
+        </Route>
         <Route path="evaluasi" element={<EvaluasiPage />} />
         <Route path="refleksi" element={<RefleksiPage />} />
         <Route path="guru" element={<GuruPage />} />

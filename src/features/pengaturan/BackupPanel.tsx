@@ -37,6 +37,7 @@ const RINGKASAN_LABEL: Record<keyof ParsedBackupPayload['data'], string> = {
   evaluasiAttempts: 'Percobaan evaluasi',
   refleksiEntries: 'Refleksi',
   guruAssessments: 'Penilaian guru',
+  gameProgress: 'Bintang media',
 };
 
 export function BackupPanel() {

@@ -4,3 +4,4 @@ export * from '@/db/repositories/progressRepo';
 export * from '@/db/repositories/evaluasiRepo';
 export * from '@/db/repositories/refleksiRepo';
 export * from '@/db/repositories/guruRepo';
+export * from '@/db/repositories/gameRepo';

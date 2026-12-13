@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   db,
   type EvaluasiAttempt,
+  type GameProgress,
   type GuruAssessment,
   type PemantikAnswer,
   type PertemuanProgress,
@@ -105,6 +106,17 @@ const guruAssessmentSchema = z.object({
   updatedAt: timestamp,
 });
 
+const gameProgressSchema = z.object({
+  id: z.string().min(1),
+  profileId: z.string().min(1),
+  gameKey: z.enum(['wheel', 'detective', 'matching']),
+  bestStars: z.number().min(0).max(3),
+  bestScore: z.number().min(0).max(100),
+  plays: z.number().int().min(1),
+  lastPlayedAt: timestamp,
+  updatedAt: timestamp,
+});
+
 /**
  * Skema data backup v2 (tanpa LKPD).
  * Backup lama (v1) yang masih memuat array LKPD tetap diterima karena kunci
@@ -117,6 +129,7 @@ export const BackupDataSchema = z.object({
   evaluasiAttempts: z.array(evaluasiAttemptSchema),
   refleksiEntries: z.array(refleksiEntrySchema),
   guruAssessments: z.array(guruAssessmentSchema),
+  gameProgress: z.array(gameProgressSchema).default([]),
 });
 
 export const BackupPayloadSchema = z.object({
@@ -136,6 +149,7 @@ export interface BackupData {
   evaluasiAttempts: EvaluasiAttempt[];
   refleksiEntries: RefleksiEntry[];
   guruAssessments: GuruAssessment[];
+  gameProgress: GameProgress[];
 }
 
 export interface BackupPayload {
@@ -155,6 +169,7 @@ export async function buildBackup(): Promise<BackupPayload> {
       evaluasiAttempts,
       refleksiEntries,
       guruAssessments,
+      gameProgress,
     ] = await Promise.all([
       db.profiles.toArray(),
       db.pemantikAnswers.toArray(),
@@ -162,6 +177,7 @@ export async function buildBackup(): Promise<BackupPayload> {
       db.evaluasiAttempts.toArray(),
       db.refleksiEntries.toArray(),
       db.guruAssessments.toArray(),
+      db.gameProgress.toArray(),
     ]);
     return {
       profiles,
@@ -170,6 +186,7 @@ export async function buildBackup(): Promise<BackupPayload> {
       evaluasiAttempts,
       refleksiEntries,
       guruAssessments,
+      gameProgress,
     };
   });
 
@@ -209,6 +226,7 @@ export async function importBackup(
     await db.evaluasiAttempts.bulkPut(data.evaluasiAttempts);
     await db.refleksiEntries.bulkPut(data.refleksiEntries);
     await db.guruAssessments.bulkPut(data.guruAssessments);
+    await db.gameProgress.bulkPut(data.gameProgress);
   });
 
   return {
@@ -220,6 +238,7 @@ export async function importBackup(
       evaluasiAttempts: data.evaluasiAttempts.length,
       refleksiEntries: data.refleksiEntries.length,
       guruAssessments: data.guruAssessments.length,
+      gameProgress: data.gameProgress.length,
     },
   };
 }
