@@ -1,6 +1,6 @@
-# PRD.md — Product Requirements Document
+# PRD.md: Product Requirements Document
 
-**Nama Aplikasi:** Harmoni Sekitar (IPAS Kelas IV — Mengenal Lingkungan Sekitar & Interaksi Sosial)  
+**Nama Aplikasi:** Harmoni Sekitar (IPAS Kelas IV: Mengenal Lingkungan Sekitar & Interaksi Sosial)  
 **Repository:** `https://github.com/Althentic-dev/MiftahulJannah-M`  
 **Sumber Kebenaran Konten:** [MODUL_AJAR.md](file:///D:/Workspace/PersonalApps/.ReactProjects/MiftahulJannah-M/MODUL_AJAR.md)  
 **Dokumen Terkait:** [CONTEXT.md](file:///D:/Workspace/PersonalApps/.ReactProjects/MiftahulJannah-M/CONTEXT.md)
@@ -59,7 +59,7 @@
 - **FR-03 (Pertanyaan Pemantik Interaktif):** Di Beranda/Pertemuan, pengguna dapat mencatat jawaban awal untuk Pertanyaan Pemantik 1 dan Pertanyaan Pemantik 2.
 - **FR-04 (LKPD 1 Validasi & Kalkulasi):**
   - Kegiatan A wajib memilih `Alam` atau `Buatan` untuk ke-5 objek; skor dihitung otomatis (`benar / 5 * 100` atau gabungan LKPD 1).
-  - Kegiatan B menampilkan baris 1 terisi (*Penjual kantin dan siswa — Siswa membeli makanan dan membayar — Ya*) sebagai contoh, dan minimal 2 baris tambahan yang dapat diisi bebas beserta pilihan `Ya / Tidak`.
+  - Kegiatan B menampilkan baris 1 terisi (*Penjual kantin dan siswa: siswa membeli makanan dan membayar, Ya*) sebagai contoh, dan minimal 2 baris tambahan yang dapat diisi bebas beserta pilihan `Ya / Tidak`.
   - Kegiatan C menyediakan 2 kolom jawaban teks dengan validasi tidak kosong saat submit.
 - **FR-05 (LKPD 2 Validasi & Kalkulasi):**
   - Kegiatan A menyediakan pilihan `Asosiatif` atau `Disosiatif` untuk 4 peristiwa.

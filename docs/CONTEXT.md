@@ -1,9 +1,9 @@
-# CONTEXT.md — Konteks & Latar Belakang Aplikasi
+# CONTEXT.md: Konteks & Latar Belakang Aplikasi
 
-**Nama Proyek:** Harmoni Sekitar — Aplikasi Pembelajaran Interaktif IPAS Kelas IV  
+**Nama Proyek:** Harmoni Sekitar: Aplikasi Pembelajaran Interaktif IPAS Kelas IV  
 **Repository:** `https://github.com/Althentic-dev/MiftahulJannah-M`  
 **Sumber Kebenaran Konten:** [MODUL_AJAR.md](file:///D:/Workspace/PersonalApps/.ReactProjects/MiftahulJannah-M/MODUL_AJAR.md)  
-**Identitas Visual:** Deep Indigo (`#312E81` / `#4338CA`) & Warm Terracotta (`#EA580C`) di atas Warm Alabaster (`#FDFBF7`) — *bebas tema hijau*.
+**Identitas Visual:** Deep Indigo (`#312E81` / `#4338CA`) & Warm Terracotta (`#EA580C`) di atas Warm Alabaster (`#FDFBF7`), *bebas tema hijau*.
 
 ---
 

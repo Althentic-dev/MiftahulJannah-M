@@ -17,7 +17,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico', '*.png'],
       manifest: {
-        name: 'Harmoni Sekitar — IPAS Kelas IV',
+        name: 'Harmoni Sekitar: IPAS Kelas IV',
         short_name: 'Harmoni Sekitar',
         description:
           'Aplikasi pembelajaran interaktif IPAS Kelas IV: Mengenal Lingkungan Sekitar dan Interaksi Sosial di Masyarakat.',

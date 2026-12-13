@@ -1,4 +1,4 @@
-# Harmoni Sekitar — Aplikasi Pembelajaran Interaktif IPAS Kelas IV
+# Harmoni Sekitar: Aplikasi Pembelajaran Interaktif IPAS Kelas IV
 
 Aplikasi web pembelajaran interaktif berbasis **Progressive Web App (PWA)** untuk mata pelajaran **IPAS Kelas IV SD (Fase B, Semester 1)** dengan topik *"Mengenal Lingkungan Sekitar dan Interaksi Sosial di Masyarakat"* (disusun oleh Miftahul Jannah, NPM 248620610104, PGSD).
 

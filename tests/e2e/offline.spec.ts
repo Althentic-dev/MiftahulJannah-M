@@ -4,12 +4,21 @@ import { createProfile, gotoRoute } from './helpers';
 test('aplikasi tetap berjalan saat offline setelah aset ter-cache', async ({ page, context }) => {
   await createProfile(page, 'Rina Offline');
 
-  // Pastikan Service Worker selesai dipasang sebelum memutus koneksi.
-  await page.evaluate(async () => {
-    if ('serviceWorker' in navigator) {
-      await navigator.serviceWorker.ready;
-    }
-  });
+  // Tunggu Service Worker aktif tanpa menggantung pada promise ready.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          if (!('serviceWorker' in navigator)) return false;
+          const registration = await navigator.serviceWorker.getRegistration();
+          return Boolean(registration?.active);
+        }),
+      { timeout: 30_000, message: 'Service worker PWA belum aktif' },
+    )
+    .toBe(true);
+
+  // Reload online sekali agar halaman dikendalikan Service Worker.
+  await page.reload();
 
   await context.setOffline(true);
   await page.reload();

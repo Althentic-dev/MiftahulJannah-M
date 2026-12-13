@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { Download, FileJson, Upload } from 'lucide-react';
 import {
   BackupPayloadSchema,
@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ErrorState } from '@/components/feedback/ErrorState';
-import { Input } from '@/components/ui/input';
+import { FilePicker } from '@/components/ui/file-picker';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -45,6 +45,7 @@ export function BackupPanel() {
   const { toast } = useToast();
   const [mode, setMode] = useState<ImportMode>('replace');
   const [pending, setPending] = useState<PendingImport | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
@@ -62,13 +63,10 @@ export function BackupPanel() {
     }
   }
 
-  async function handleFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-
+  async function handleFile(file: File) {
     setError(null);
     setPending(null);
+    setFileName(file.name);
     try {
       const raw = await readJsonFile(file);
       const parsed = BackupPayloadSchema.safeParse(raw);
@@ -136,17 +134,19 @@ export function BackupPanel() {
             <Upload className="h-4 w-4" aria-hidden="true" />
             Impor Backup JSON
           </Label>
-          <Input
+          <FilePicker
             id="backup-file"
-            type="file"
             accept="application/json,.json"
-            onChange={handleFile}
-            className="cursor-pointer"
-            aria-describedby="backup-hint"
+            onFile={(file) => void handleFile(file)}
+            fileName={fileName}
+            onClear={() => {
+              setFileName(null);
+              setPending(null);
+              setError(null);
+            }}
+            label="Pilih File Backup"
+            hint="File akan divalidasi dengan skema resmi sebelum data dimuat."
           />
-          <p id="backup-hint" className="text-xs leading-relaxed text-ink-muted">
-            File akan divalidasi dengan skema resmi sebelum data dimuat.
-          </p>
 
           <div className="space-y-1.5">
             <Label htmlFor="backup-mode">Cara memulihkan</Label>
@@ -174,7 +174,10 @@ export function BackupPanel() {
       <ConfirmDialog
         open={Boolean(pending)}
         onOpenChange={(open) => {
-          if (!open) setPending(null);
+          if (!open) {
+            setPending(null);
+            setFileName(null);
+          }
         }}
         title="Pulihkan data dari backup?"
         description={

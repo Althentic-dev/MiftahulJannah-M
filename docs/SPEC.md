@@ -1,4 +1,4 @@
-# SPEC.md — Spesifikasi Teknis & Skema Database
+# SPEC.md: Spesifikasi Teknis & Skema Database
 
 **Nama Aplikasi:** Harmoni Sekitar (IPAS Kelas IV)  
 **Repository:** `https://github.com/Althentic-dev/MiftahulJannah-M`  

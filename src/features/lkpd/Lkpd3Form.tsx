@@ -416,7 +416,7 @@ export function Lkpd3Form({ initial, profile }: Lkpd3FormProps) {
             </canvas>
           </div>
           <p className="text-center text-xs text-ink-muted">
-            {hasContent ? 'Karyamu siap disimpan.' : 'Kanvas masih kosong — mulai menggambar!'}
+            {hasContent ? 'Karyamu siap disimpan.' : 'Kanvas masih kosong, mulai menggambar!'}
           </p>
         </CardContent>
       </Card>

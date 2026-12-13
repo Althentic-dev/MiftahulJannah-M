@@ -11,7 +11,7 @@ export function Brand({ className, compact = false }: BrandProps) {
   return (
     <Link
       to="/"
-      aria-label="Harmoni Sekitar — kembali ke Beranda"
+      aria-label="Harmoni Sekitar, kembali ke Beranda"
       className={cn('flex min-h-touch items-center gap-2.5 rounded-md', className)}
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-900 shadow-sm">

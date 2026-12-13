@@ -1,7 +1,7 @@
-# DESIGN.md — Design System & UI/UX Specification
+# DESIGN.md: Design System & UI/UX Specification
 
 **Nama Aplikasi:** Harmoni Sekitar (IPAS Kelas IV)  
-**Identitas Visual:** **Deep Indigo & Warm Terracotta** (*Opsi 2 — 100% Bebas Tema Hijau*)  
+**Identitas Visual:** **Deep Indigo & Warm Terracotta** (*Opsi 2: 100% Bebas Tema Hijau*)  
 **Inspirasi Struktur UI:** Tata letak kartu bersih, hierarki kontras tinggi, tombol pill, dan navigasi mobile modern (terinspirasi struktur Finora, namun dengan palet warna dan karakter khusus anak Kelas IV SD).  
 **Dokumen Terkait:** [CONTEXT.md](file:///D:/Workspace/PersonalApps/.ReactProjects/MiftahulJannah-M/CONTEXT.md) | [PRD.md](file:///D:/Workspace/PersonalApps/.ReactProjects/MiftahulJannah-M/PRD.md)
 
@@ -52,13 +52,13 @@ Seluruh token didefinisikan pada `:root` di `src/styles/tokens.css` dan dipetaka
   --color-text-inverse:   #FFFFFF;
 
   /* === Semantic Colors (Tanpa Hijau) === */
-  --color-positive:       #4F46E5; /* Indigo — Selesai / Benar / Asosiatif */
+  --color-positive:       #4F46E5; /* Indigo: Selesai / Benar / Asosiatif */
   --color-positive-bg:    #EEF2FF;
-  --color-warning:        #D97706; /* Amber — Perhatian / Offline / Biasa */
+  --color-warning:        #D97706; /* Amber: Perhatian / Offline / Biasa */
   --color-warning-bg:     #FEF3C7;
-  --color-danger:         #DC2626; /* Crimson — Salah / Disosiatif / Error */
+  --color-danger:         #DC2626; /* Crimson: Salah / Disosiatif / Error */
   --color-danger-bg:      #FEE2E2;
-  --color-info:           #0284C7; /* Cerulean — Informasi / Petunjuk */
+  --color-info:           #0284C7; /* Cerulean: Informasi / Petunjuk */
   --color-info-bg:        #E0F2FE;
 
   /* === Typography === */
@@ -160,4 +160,4 @@ Seluruh token didefinisikan pada `:root` di `src/styles/tokens.css` dan dipetaka
 | **Empty State** | Ilustrasi ikon Lucide dalam lingkaran `#EEF2FF`, judul singkat ramah anak (misal: *"Belum ada catatan observasi"*), dan tombol CTA `#EA580C` untuk mulai mengisi. |
 | **Error State** | Kartu atau banner `#FEE2E2` dengan border `#DC2626`, pesan kesalahan yang jelas dalam Bahasa Indonesia sederhana, serta tombol *"Coba Lagi"*. |
 | **Success State** | Toast `#EEF2FF` / border `#4F46E5` atau kartu ringkasan skor dengan badge pencapaian + tombol aksi lanjut. |
-| **Offline State** | Banner tipis di bagian atas (`#FEF3C7` dengan ikon `WifiOff` Amber) bertuliskan: *"Mode Offline Aktif — Semua tugasmu tetap tersimpan aman di perangkat ini."* |
+| **Offline State** | Banner tipis di bagian atas (`#FEF3C7` dengan ikon `WifiOff` Amber) bertuliskan: *"Mode Offline Aktif. Semua tugasmu tetap tersimpan aman di perangkat ini."* |
