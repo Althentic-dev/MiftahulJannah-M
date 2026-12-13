@@ -1,7 +1,7 @@
 import { evaluasiSumatif } from '@/data/modul';
 import { useProfile } from '@/features/home/ProfileProvider';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { NoProfileNotice } from '@/features/lkpd/components/NoProfileNotice';
+import { NoProfileNotice } from '@/components/feedback/NoProfileNotice';
 import { EvaluasiForm } from '@/features/evaluasi/EvaluasiForm';
 import { EvaluasiHistory } from '@/features/evaluasi/EvaluasiHistory';
 

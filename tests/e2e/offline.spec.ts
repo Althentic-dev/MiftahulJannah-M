@@ -26,10 +26,8 @@ test('aplikasi tetap berjalan saat offline setelah aset ter-cache', async ({ pag
   await expect(page.getByText(/Mode Offline Aktif/)).toBeVisible();
   await expect(page.getByText('Rina Offline').first()).toBeVisible();
 
-  await gotoRoute(page, '/lkpd/1');
-  await expect(
-    page.getByRole('heading', { name: /Mengamati Lingkungan Sekitar dan Interaksi Sosial/ }),
-  ).toBeVisible();
+  await gotoRoute(page, '/belajar');
+  await expect(page.getByRole('heading', { name: 'Tujuan Pembelajaran' })).toBeVisible();
 
   await context.setOffline(false);
 });

@@ -44,7 +44,7 @@ export function ResetDataPanel() {
           Reset Data Perangkat
         </CardTitle>
         <CardDescription>
-          Menghapus seluruh profil, LKPD, evaluasi, refleksi, penilaian guru, dan PIN Mode Guru.
+          Menghapus seluruh profil, evaluasi, refleksi, penilaian guru, dan PIN Mode Guru.
           Tindakan ini tidak bisa dibatalkan.
         </CardDescription>
       </CardHeader>

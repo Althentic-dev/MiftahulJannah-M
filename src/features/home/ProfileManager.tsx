@@ -74,7 +74,7 @@ export function ProfileManager() {
           <EmptyState
             icon={UserRound}
             title="Belum ada profil"
-            description="Buat profil pertama agar progres, jawaban LKPD, dan nilai tersimpan di perangkat ini."
+            description="Buat profil pertama agar progres, jawaban, dan nilai tersimpan di perangkat ini."
             action={
               <Button variant="accent" onClick={openCreate}>
                 <Plus className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +167,7 @@ export function ProfileManager() {
         title="Hapus profil ini?"
         description={
           <p>
-            Seluruh data belajar untuk <strong>{deleting?.namaSiswa}</strong> (jawaban LKPD,
+            Seluruh data belajar untuk <strong>{deleting?.namaSiswa}</strong> (jawaban,
             evaluasi, refleksi) ikut terhapus dan tidak bisa dikembalikan.
           </p>
         }

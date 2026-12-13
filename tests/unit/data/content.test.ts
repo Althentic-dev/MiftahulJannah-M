@@ -4,10 +4,6 @@ import {
   daftarPustaka,
   evaluasiSumatif,
   glosarium,
-  kunciLkpd,
-  lkpd1,
-  lkpd2,
-  lkpd3,
   pertanyaanPemantik,
   rubrikKinerja,
   rubrikSikap,
@@ -81,36 +77,6 @@ describe('integritas konten MODUL_AJAR', () => {
     expect(glosarium).toHaveLength(10);
     expect(new Set(glosarium.map((item) => item.istilah)).size).toBe(10);
     expect(daftarPustaka).toHaveLength(3);
-  });
-
-  it('LKPD 1 memuat 5 objek, contoh baris observasi modul, dan 2 analisis', () => {
-    expect(lkpd1.kegiatanA.objek).toHaveLength(5);
-    expect(lkpd1.kegiatanB.contoh).toEqual({
-      no: 1,
-      pelaku: 'Penjual kantin dan siswa',
-      kegiatan: 'Siswa membeli makanan dan membayar',
-      kontakKomunikasi: 'Ya',
-    });
-    expect(lkpd1.kegiatanB.barisInput).toEqual([2, 3]);
-    expect(lkpd1.kegiatanC.pertanyaan).toHaveLength(2);
-  });
-
-  it('LKPD 2 memuat 4 peristiwa, 2 kegiatan & 2 dampak, serta studi kasus musyawarah', () => {
-    expect(lkpd2.kegiatanA.peristiwa).toHaveLength(4);
-    expect(lkpd2.kegiatanB.kegiatan).toHaveLength(2);
-    expect(lkpd2.kegiatanB.dampak).toHaveLength(2);
-    expect(lkpd2.kegiatanC.studiKasus).toContain('pembagian alat');
-    expect(lkpd2.kegiatanC.pertanyaan).toHaveLength(2);
-  });
-
-  it('LKPD 3 memuat rubrik poster dengan skor maksimal 12', () => {
-    expect(lkpd3.rubrik.skorMaksimal).toBe(12);
-    expect(lkpd3.rubrik.baris).toHaveLength(3);
-    expect(lkpd3.petunjuk).toHaveLength(2);
-  });
-
-  it('kunci LKPD lengkap 6 kegiatan (3 LKPD 1 + 3 LKPD 2)', () => {
-    expect(kunciLkpd).toHaveLength(6);
   });
 
   it('rubrik sikap 4 dimensi dan rubrik kinerja 3 kriteria', () => {

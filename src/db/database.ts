@@ -28,63 +28,6 @@ export interface PertemuanProgress {
   updatedAt: string;
 }
 
-export interface Lkpd1Submission {
-  id: string;
-  profileId: string;
-  namaKelompok: string;
-  kelasTanggal: string;
-  anggota: [string, string, string, string];
-  kegiatanA: Record<number, 'alam' | 'buatan' | null>; // key: 1..5
-  kegiatanB: Array<{
-    no: number; // 1..3 (baris 1 pre-filled contoh modul)
-    pelaku: string;
-    kegiatan: string;
-    kontakKomunikasi: 'Ya' | 'Tidak';
-  }>;
-  kegiatanC: {
-    jawaban1: string;
-    jawaban2: string;
-  };
-  skorOtomatisKegiatanA: number; // 0..100
-  status: 'draft' | 'submitted';
-  updatedAt: string;
-}
-
-export interface Lkpd2Submission {
-  id: string;
-  profileId: string;
-  namaKelompok: string;
-  kelasTanggal: string;
-  kegiatanA: Record<number, 'asosiatif' | 'disosiatif' | null>; // key: 1..4
-  kegiatanB: {
-    kegiatan1Dampak: 'a' | 'b' | null; // Kerja bakti desa -> 'b'
-    kegiatan2Dampak: 'a' | 'b' | null; // Membuang sampah sembarangan -> 'a'
-  };
-  kegiatanC: {
-    jawaban1: string;
-    jawaban2: string;
-  };
-  skorOtomatisAB: number; // (benar / 6) * 100
-  status: 'draft' | 'submitted';
-  updatedAt: string;
-}
-
-export interface Lkpd3Poster {
-  id: string;
-  profileId: string;
-  namaSiswa: string;
-  kelasTanggal: string;
-  slogan: string;
-  imageDataUrl: string; // PNG hasil kanvas
-  selfAssessment: {
-    kesesuaianTema: 1 | 2 | 3 | 4;
-    kreativitasKerapian: 1 | 2 | 3 | 4;
-    sloganSkor: 1 | 2 | 3 | 4;
-  };
-  nilaiPoster: number; // ((skor1+skor2+skor3) / 12) * 100
-  updatedAt: string;
-}
-
 export interface EvaluasiAttempt {
   id: string;
   profileId: string;
@@ -147,9 +90,6 @@ export class HarmoniSekitarDB extends Dexie {
   profiles!: Table<StudentProfile, string>;
   pemantikAnswers!: Table<PemantikAnswer, string>;
   pertemuanProgress!: Table<PertemuanProgress, string>;
-  lkpd1Submissions!: Table<Lkpd1Submission, string>;
-  lkpd2Submissions!: Table<Lkpd2Submission, string>;
-  lkpd3Posters!: Table<Lkpd3Poster, string>;
   evaluasiAttempts!: Table<EvaluasiAttempt, string>;
   refleksiEntries!: Table<RefleksiEntry, string>;
   guruAssessments!: Table<GuruAssessment, string>;
@@ -166,6 +106,12 @@ export class HarmoniSekitarDB extends Dexie {
       evaluasiAttempts: 'id, profileId, submittedAt',
       refleksiEntries: 'id, profileId, role, [profileId+role+pertemuan]',
       guruAssessments: 'id, profileId, updatedAt',
+    });
+    // v2: LKPD dipensiunkan. Tabel LKPD dihapus, data lain dipertahankan.
+    this.version(2).stores({
+      lkpd1Submissions: null,
+      lkpd2Submissions: null,
+      lkpd3Posters: null,
     });
   }
 }

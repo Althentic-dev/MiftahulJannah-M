@@ -1,12 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import {
-  ArrowRight,
-  BookOpen,
-  ClipboardList,
-  Target,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, BookOpen, Target, type LucideIcon } from 'lucide-react';
 import { db } from '@/db/database';
 import { skenarioPertemuan1, skenarioPertemuan2 } from '@/data/modul';
 import { Badge, type BadgeProps } from '@/components/ui/badge';
@@ -63,20 +57,16 @@ function ProgressCard({
 
 export function ProgressOverview({ profileId }: { profileId: string }) {
   const data = useLiveQuery(async () => {
-    const [progress, lkpd1, lkpd2, poster, attempts] = await Promise.all([
+    const [progress, attempts] = await Promise.all([
       db.pertemuanProgress.where('profileId').equals(profileId).toArray(),
-      db.lkpd1Submissions.where('profileId').equals(profileId).first(),
-      db.lkpd2Submissions.where('profileId').equals(profileId).first(),
-      db.lkpd3Posters.where('profileId').equals(profileId).first(),
       db.evaluasiAttempts.where('profileId').equals(profileId).toArray(),
     ]);
-    return { progress, lkpd1, lkpd2, poster, attempts };
+    return { progress, attempts };
   }, [profileId]);
 
   if (!data) {
     return (
       <div className="grid gap-4 sm:grid-cols-2" aria-busy="true" aria-label="Memuat progres">
-        <Skeleton className="h-[118px] w-full rounded-lg" />
         <Skeleton className="h-[118px] w-full rounded-lg" />
         <Skeleton className="h-[118px] w-full rounded-lg" />
         <Skeleton className="h-[118px] w-full rounded-lg" />
@@ -88,11 +78,6 @@ export function ProgressOverview({ profileId }: { profileId: string }) {
     data.progress.find((item) => item.pertemuan === 1)?.completedStepIds.length ?? 0;
   const p2Done =
     data.progress.find((item) => item.pertemuan === 2)?.completedStepIds.length ?? 0;
-  const lkpdSelesai = [
-    data.lkpd1?.status === 'submitted',
-    data.lkpd2?.status === 'submitted',
-    Boolean(data.poster),
-  ].filter(Boolean).length;
   const bestScore = data.attempts.length
     ? Math.max(...data.attempts.map((attempt) => attempt.nilaiAkhir))
     : null;
@@ -105,7 +90,6 @@ export function ProgressOverview({ profileId }: { profileId: string }) {
 
   const p1 = progressState(p1Done, skenarioPertemuan1.length);
   const p2 = progressState(p2Done, skenarioPertemuan2.length);
-  const lkpd = progressState(lkpdSelesai, 3);
 
   return (
     <section aria-labelledby="progres-belajar" className="space-y-3">
@@ -135,16 +119,6 @@ export function ProgressOverview({ profileId }: { profileId: string }) {
           detail={`${p2Done} dari ${skenarioPertemuan2.length} langkah`}
           badge={p2.badge}
           badgeVariant={p2.variant}
-        />
-        <ProgressCard
-          to="/lkpd"
-          label="LKPD 1–3"
-          icon={ClipboardList}
-          value={lkpdSelesai}
-          max={3}
-          detail={`${lkpdSelesai} dari 3 lembar selesai`}
-          badge={lkpd.badge}
-          badgeVariant={lkpd.variant}
         />
         <ProgressCard
           to="/evaluasi"

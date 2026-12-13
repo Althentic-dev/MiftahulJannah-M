@@ -45,7 +45,7 @@ Dev server berjalan dengan base path `/MiftahulJannah-M/`.
 Gunakan subjek imperatif dengan format Conventional Commits:
 
 ```text
-feat(lkpd): tambah validasi jawaban kegiatan A
+feat(evaluasi): tambah validasi skor uraian
 fix(pwa): perbaiki fallback offline saat reload
 docs: lengkapi panduan deployment
 ```

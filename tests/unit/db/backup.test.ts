@@ -12,9 +12,6 @@ const emptyData = {
   profiles: [],
   pemantikAnswers: [],
   pertemuanProgress: [],
-  lkpd1Submissions: [],
-  lkpd2Submissions: [],
-  lkpd3Posters: [],
   evaluasiAttempts: [],
   refleksiEntries: [],
   guruAssessments: [],
@@ -22,7 +19,7 @@ const emptyData = {
 
 const validPayload = {
   appId: BACKUP_APP_ID,
-  version: 1,
+  version: 2,
   exportedAt: '2026-12-13T10:00:00.000Z',
   data: emptyData,
 };
@@ -38,13 +35,34 @@ describe('BackupPayloadSchema', () => {
     expect(BackupPayloadSchema.safeParse(validPayload).success).toBe(true);
   });
 
+  it('menerima backup versi 1 (legacy) dan mengabaikan array LKPD', () => {
+    const legacy = {
+      ...validPayload,
+      version: 1,
+      data: {
+        ...emptyData,
+        lkpd1Submissions: [{ id: 'legacy-lkpd-1' }],
+        lkpd2Submissions: [],
+        lkpd3Posters: [{ id: 'legacy-poster', imageDataUrl: 'data:image/png;base64,AAAA' }],
+      },
+    };
+
+    const parsed = BackupPayloadSchema.safeParse(legacy);
+
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.data).not.toHaveProperty('lkpd1Submissions');
+      expect(parsed.data.data).not.toHaveProperty('lkpd3Posters');
+    }
+  });
+
   it('menolak appId yang salah', () => {
     const result = BackupPayloadSchema.safeParse({ ...validPayload, appId: 'aplikasi-lain' });
     expect(result.success).toBe(false);
   });
 
   it('menolak versi backup yang tidak didukung', () => {
-    const result = BackupPayloadSchema.safeParse({ ...validPayload, version: 2 });
+    const result = BackupPayloadSchema.safeParse({ ...validPayload, version: 3 });
     expect(result.success).toBe(false);
   });
 
@@ -81,7 +99,7 @@ describe('BackupPayloadSchema', () => {
 });
 
 describe('siklus ekspor & impor backup', () => {
-  it('mengekspor seluruh tabel lalu memulihkannya', async () => {
+  it('mengekspor seluruh tabel aktif lalu memulihkannya', async () => {
     const profile = await createProfile({
       namaSiswa: 'Siti Rahma',
       noAbsen: '12',
@@ -98,6 +116,7 @@ describe('siklus ekspor & impor backup', () => {
     });
 
     const payload = await buildBackup();
+    expect(payload.version).toBe(2);
     expect(payload.data.profiles).toHaveLength(1);
     expect(payload.data.pemantikAnswers).toHaveLength(1);
     expect(BackupPayloadSchema.safeParse(payload).success).toBe(true);

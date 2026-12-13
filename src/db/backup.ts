@@ -3,9 +3,6 @@ import {
   db,
   type EvaluasiAttempt,
   type GuruAssessment,
-  type Lkpd1Submission,
-  type Lkpd2Submission,
-  type Lkpd3Poster,
   type PemantikAnswer,
   type PertemuanProgress,
   type RefleksiEntry,
@@ -15,7 +12,8 @@ import { nowIso } from '@/lib/id';
 import { downloadJson } from '@/lib/file';
 
 export const BACKUP_APP_ID = 'harmoni-sekaritar-ipas-iv';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
 const skala = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
 const pertemuanSchema = z.union([z.literal(1), z.literal(2)]);
@@ -46,65 +44,6 @@ const pertemuanProgressSchema = z.object({
   pertemuan: pertemuanSchema,
   completedStepIds: z.array(z.string()),
   tugasRumahCatatan: z.string().optional(),
-  updatedAt: timestamp,
-});
-
-const lkpd1SubmissionSchema = z.object({
-  id: z.string().min(1),
-  profileId: z.string().min(1),
-  namaKelompok: z.string(),
-  kelasTanggal: z.string(),
-  anggota: z.tuple([z.string(), z.string(), z.string(), z.string()]),
-  kegiatanA: z.record(
-    z.string(),
-    z.union([z.literal('alam'), z.literal('buatan'), z.null()]),
-  ),
-  kegiatanB: z.array(
-    z.object({
-      no: z.number(),
-      pelaku: z.string(),
-      kegiatan: z.string(),
-      kontakKomunikasi: z.enum(['Ya', 'Tidak']),
-    }),
-  ),
-  kegiatanC: z.object({ jawaban1: z.string(), jawaban2: z.string() }),
-  skorOtomatisKegiatanA: z.number().min(0).max(100),
-  status: z.enum(['draft', 'submitted']),
-  updatedAt: timestamp,
-});
-
-const lkpd2SubmissionSchema = z.object({
-  id: z.string().min(1),
-  profileId: z.string().min(1),
-  namaKelompok: z.string(),
-  kelasTanggal: z.string(),
-  kegiatanA: z.record(
-    z.string(),
-    z.union([z.literal('asosiatif'), z.literal('disosiatif'), z.null()]),
-  ),
-  kegiatanB: z.object({
-    kegiatan1Dampak: z.union([z.literal('a'), z.literal('b'), z.null()]),
-    kegiatan2Dampak: z.union([z.literal('a'), z.literal('b'), z.null()]),
-  }),
-  kegiatanC: z.object({ jawaban1: z.string(), jawaban2: z.string() }),
-  skorOtomatisAB: z.number().min(0).max(100),
-  status: z.enum(['draft', 'submitted']),
-  updatedAt: timestamp,
-});
-
-const lkpd3PosterSchema = z.object({
-  id: z.string().min(1),
-  profileId: z.string().min(1),
-  namaSiswa: z.string(),
-  kelasTanggal: z.string(),
-  slogan: z.string(),
-  imageDataUrl: z.string(),
-  selfAssessment: z.object({
-    kesesuaianTema: skala,
-    kreativitasKerapian: skala,
-    sloganSkor: skala,
-  }),
-  nilaiPoster: z.number().min(0).max(100),
   updatedAt: timestamp,
 });
 
@@ -166,13 +105,15 @@ const guruAssessmentSchema = z.object({
   updatedAt: timestamp,
 });
 
+/**
+ * Skema data backup v2 (tanpa LKPD).
+ * Backup lama (v1) yang masih memuat array LKPD tetap diterima karena kunci
+ * tambahan di luar skema ini diabaikan oleh `z.object`.
+ */
 export const BackupDataSchema = z.object({
   profiles: z.array(profileSchema),
   pemantikAnswers: z.array(pemantikAnswerSchema),
   pertemuanProgress: z.array(pertemuanProgressSchema),
-  lkpd1Submissions: z.array(lkpd1SubmissionSchema),
-  lkpd2Submissions: z.array(lkpd2SubmissionSchema),
-  lkpd3Posters: z.array(lkpd3PosterSchema),
   evaluasiAttempts: z.array(evaluasiAttemptSchema),
   refleksiEntries: z.array(refleksiEntrySchema),
   guruAssessments: z.array(guruAssessmentSchema),
@@ -180,7 +121,7 @@ export const BackupDataSchema = z.object({
 
 export const BackupPayloadSchema = z.object({
   appId: z.literal(BACKUP_APP_ID),
-  version: z.literal(BACKUP_VERSION),
+  version: z.union([z.literal(1), z.literal(2)]),
   exportedAt: timestamp,
   data: BackupDataSchema,
 });
@@ -192,9 +133,6 @@ export interface BackupData {
   profiles: StudentProfile[];
   pemantikAnswers: PemantikAnswer[];
   pertemuanProgress: PertemuanProgress[];
-  lkpd1Submissions: Lkpd1Submission[];
-  lkpd2Submissions: Lkpd2Submission[];
-  lkpd3Posters: Lkpd3Poster[];
   evaluasiAttempts: EvaluasiAttempt[];
   refleksiEntries: RefleksiEntry[];
   guruAssessments: GuruAssessment[];
@@ -207,16 +145,13 @@ export interface BackupPayload {
   data: BackupData;
 }
 
-/** Membaca seluruh 9 tabel dan membungkusnya menjadi payload backup berversi. */
+/** Membaca seluruh tabel aktif dan membungkusnya menjadi payload backup berversi. */
 export async function buildBackup(): Promise<BackupPayload> {
   const data = await db.transaction('r', db.tables, async () => {
     const [
       profiles,
       pemantikAnswers,
       pertemuanProgress,
-      lkpd1Submissions,
-      lkpd2Submissions,
-      lkpd3Posters,
       evaluasiAttempts,
       refleksiEntries,
       guruAssessments,
@@ -224,9 +159,6 @@ export async function buildBackup(): Promise<BackupPayload> {
       db.profiles.toArray(),
       db.pemantikAnswers.toArray(),
       db.pertemuanProgress.toArray(),
-      db.lkpd1Submissions.toArray(),
-      db.lkpd2Submissions.toArray(),
-      db.lkpd3Posters.toArray(),
       db.evaluasiAttempts.toArray(),
       db.refleksiEntries.toArray(),
       db.guruAssessments.toArray(),
@@ -235,9 +167,6 @@ export async function buildBackup(): Promise<BackupPayload> {
       profiles,
       pemantikAnswers,
       pertemuanProgress,
-      lkpd1Submissions,
-      lkpd2Submissions,
-      lkpd3Posters,
       evaluasiAttempts,
       refleksiEntries,
       guruAssessments,
@@ -260,7 +189,7 @@ export interface ImportSummary {
 }
 
 /**
- * Memvalidasi payload dengan Zod lalu memulihkan seluruh tabel dalam satu
+ * Memvalidasi payload dengan Zod lalu memulihkan seluruh tabel aktif dalam satu
  * transaksi Dexie. Mode `replace` mengosongkan data lama lebih dulu.
  */
 export async function importBackup(
@@ -277,9 +206,6 @@ export async function importBackup(
     await db.profiles.bulkPut(data.profiles);
     await db.pemantikAnswers.bulkPut(data.pemantikAnswers);
     await db.pertemuanProgress.bulkPut(data.pertemuanProgress);
-    await db.lkpd1Submissions.bulkPut(data.lkpd1Submissions);
-    await db.lkpd2Submissions.bulkPut(data.lkpd2Submissions);
-    await db.lkpd3Posters.bulkPut(data.lkpd3Posters);
     await db.evaluasiAttempts.bulkPut(data.evaluasiAttempts);
     await db.refleksiEntries.bulkPut(data.refleksiEntries);
     await db.guruAssessments.bulkPut(data.guruAssessments);
@@ -291,9 +217,6 @@ export async function importBackup(
       profiles: data.profiles.length,
       pemantikAnswers: data.pemantikAnswers.length,
       pertemuanProgress: data.pertemuanProgress.length,
-      lkpd1Submissions: data.lkpd1Submissions.length,
-      lkpd2Submissions: data.lkpd2Submissions.length,
-      lkpd3Posters: data.lkpd3Posters.length,
       evaluasiAttempts: data.evaluasiAttempts.length,
       refleksiEntries: data.refleksiEntries.length,
       guruAssessments: data.guruAssessments.length,

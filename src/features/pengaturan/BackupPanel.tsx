@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Download, FileJson, Upload } from 'lucide-react';
 import {
   BackupPayloadSchema,
+  MAX_BACKUP_BYTES,
   downloadBackup,
   importBackup,
   type ImportMode,
@@ -33,9 +34,6 @@ const RINGKASAN_LABEL: Record<keyof ParsedBackupPayload['data'], string> = {
   profiles: 'Profil',
   pemantikAnswers: 'Jawaban pemantik',
   pertemuanProgress: 'Progres pertemuan',
-  lkpd1Submissions: 'LKPD 1',
-  lkpd2Submissions: 'LKPD 2',
-  lkpd3Posters: 'Poster LKPD 3',
   evaluasiAttempts: 'Percobaan evaluasi',
   refleksiEntries: 'Refleksi',
   guruAssessments: 'Penilaian guru',
@@ -67,6 +65,10 @@ export function BackupPanel() {
     setError(null);
     setPending(null);
     setFileName(file.name);
+    if (file.size > MAX_BACKUP_BYTES) {
+      setError('Ukuran file melebihi batas 5 MB. Pilih file backup yang lebih kecil.');
+      return;
+    }
     try {
       const raw = await readJsonFile(file);
       const parsed = BackupPayloadSchema.safeParse(raw);

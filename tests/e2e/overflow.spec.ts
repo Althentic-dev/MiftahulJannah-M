@@ -4,10 +4,6 @@ import { gotoRoute } from './helpers';
 const routes = [
   '/',
   '/belajar',
-  '/lkpd',
-  '/lkpd/1',
-  '/lkpd/2',
-  '/lkpd/3',
   '/evaluasi',
   '/refleksi',
   '/guru',

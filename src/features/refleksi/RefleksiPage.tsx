@@ -1,7 +1,7 @@
 import { useProfile } from '@/features/home/ProfileProvider';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { NoProfileNotice } from '@/features/lkpd/components/NoProfileNotice';
+import { NoProfileNotice } from '@/components/feedback/NoProfileNotice';
 import { RefleksiForm } from '@/features/refleksi/RefleksiForm';
 import { GlosariumPanel } from '@/features/refleksi/GlosariumPanel';
 import { PustakaPanel } from '@/features/refleksi/PustakaPanel';

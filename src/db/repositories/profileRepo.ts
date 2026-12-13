@@ -48,9 +48,6 @@ export async function deleteProfile(id: string): Promise<void> {
       db.profiles,
       db.pemantikAnswers,
       db.pertemuanProgress,
-      db.lkpd1Submissions,
-      db.lkpd2Submissions,
-      db.lkpd3Posters,
       db.evaluasiAttempts,
       db.refleksiEntries,
       db.guruAssessments,
@@ -58,9 +55,6 @@ export async function deleteProfile(id: string): Promise<void> {
     async () => {
       await db.pemantikAnswers.where('profileId').equals(id).delete();
       await db.pertemuanProgress.where('profileId').equals(id).delete();
-      await db.lkpd1Submissions.where('profileId').equals(id).delete();
-      await db.lkpd2Submissions.where('profileId').equals(id).delete();
-      await db.lkpd3Posters.where('profileId').equals(id).delete();
       await db.evaluasiAttempts.where('profileId').equals(id).delete();
       await db.refleksiEntries.where('profileId').equals(id).delete();
       await db.guruAssessments.where('profileId').equals(id).delete();
