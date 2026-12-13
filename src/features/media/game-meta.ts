@@ -23,12 +23,14 @@ export const gameMeta: Record<GameKey, GameMeta> = {
     title: 'Roda Putar Interaksi',
     description: 'Putar roda dan jawab tantangan dari aspek interaksi sosial.',
     icon: RotateCw,
-    available: false,
+    to: '/media/game/wheel',
+    available: true,
   },
   detective: {
     title: 'Detektif Interaksi',
     description: 'Baca petunjuk, lalu tentukan interaksi asosiatif atau disosiatif.',
     icon: Search,
-    available: false,
+    to: '/media/game/detective',
+    available: true,
   },
 };
