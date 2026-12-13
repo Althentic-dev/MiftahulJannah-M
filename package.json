@@ -1,9 +1,9 @@
 {
   "name": "harmoni-sekitar",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
-  "description": "Harmoni Sekitar — aplikasi pembelajaran interaktif IPAS Kelas IV (PWA, 100% lokal).",
+  "description": "Harmoni Sekitar: aplikasi pembelajaran interaktif IPAS Kelas IV (PWA, 100% lokal).",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
