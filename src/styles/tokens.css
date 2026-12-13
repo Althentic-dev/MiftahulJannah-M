@@ -1,0 +1,76 @@
+:root {
+  /* === Brand & Primary Colors (Deep Indigo) === */
+  --color-primary-950: #1e1b4b;
+  --color-primary-900: #312e81; /* Hero Card & Primary Surface */
+  --color-primary-700: #4338ca; /* Primary Interactive */
+  --color-primary-600: #4f46e5; /* Hover / Asosiatif Positive */
+  --color-primary-100: #e0e7ff; /* Soft Indigo Tint */
+  --color-primary-50: #eef2ff;
+
+  /* === Accent Colors (Warm Terracotta) === */
+  --color-accent-700: #c2410c;
+  --color-accent-600: #ea580c; /* Primary CTA / Pill Accent */
+  --color-accent-500: #f97316;
+  --color-accent-200: #fed7aa;
+  --color-accent-100: #ffedd5; /* Soft Apricot Callout */
+  --color-accent-50: #fff7ed;
+
+  /* === Neutral Surfaces & Text (Warm Alabaster) === */
+  --color-bg-canvas: #fdfbf7; /* Page Background */
+  --color-bg-subtle: #f5efea; /* Soft Clay Secondary Surface */
+  --color-bg-card: #ffffff; /* Card Background */
+  --color-border: #e7dfd8;
+  --color-border-strong: #d6c9be;
+
+  --color-text-primary: #1e1b2e;
+  --color-text-secondary: #524e63;
+  --color-text-muted: #7a748b;
+  --color-text-inverse: #ffffff;
+
+  /* === Semantic Colors (Tanpa Hijau) === */
+  --color-positive: #4f46e5; /* Indigo — Selesai / Benar / Asosiatif */
+  --color-positive-bg: #eef2ff;
+  --color-warning: #d97706; /* Amber — Perhatian / Offline / Biasa */
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626; /* Crimson — Salah / Disosiatif / Error */
+  --color-danger-bg: #fee2e2;
+  --color-info: #0284c7; /* Cerulean — Informasi / Petunjuk */
+  --color-info-bg: #e0f2fe;
+
+  /* === Typography === */
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* === Spacing & Layout === */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+
+  /* === Border Radius === */
+  --radius-sm: 0.5rem; /* 8px */
+  --radius-md: 0.75rem; /* 12px */
+  --radius-lg: 1rem; /* 16px */
+  --radius-xl: 1.5rem; /* 24px - Hero & Feature Cards */
+  --radius-pill: 9999px;
+
+  /* === Elevation / Shadows === */
+  --shadow-sm: 0 1px 2px rgba(30, 27, 75, 0.06);
+  --shadow-md: 0 4px 12px rgba(30, 27, 75, 0.08);
+  --shadow-lg: 0 12px 28px rgba(49, 46, 129, 0.14);
+
+  /* === Touch & Accessibility === */
+  --touch-target-min: 44px;
+  --focus-ring: 0 0 0 3px rgba(234, 88, 12, 0.45);
+
+  /* === PWA Safe Area === */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
