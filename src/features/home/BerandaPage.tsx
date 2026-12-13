@@ -50,9 +50,9 @@ export default function BerandaPage() {
           <Badge variant="terracotta" className="w-fit">
             IPAS • Kelas IV • Discovery Learning
           </Badge>
-          <CardTitle className="text-[clamp(1.5rem,2.5vw,2.25rem)] font-extrabold leading-tight text-ink-inverse">
+          <h1 className="font-display text-[clamp(1.5rem,2.5vw,2.25rem)] font-extrabold leading-tight text-ink-inverse">
             {profile ? `Halo, ${profile.namaSiswa}!` : 'Selamat datang di Harmoni Sekitar'}
-          </CardTitle>
+          </h1>
           <CardDescription className="max-w-2xl text-sm leading-relaxed text-accent-100 sm:text-base">
             Aplikasi pembelajaran interaktif tentang lingkungan sekitar dan interaksi sosial di
             masyarakat. Belajar, mengerjakan LKPD, dan evaluasi langsung dari perangkatmu.
