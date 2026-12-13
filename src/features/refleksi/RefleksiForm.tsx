@@ -6,7 +6,7 @@ import { HelpCircle, Meh, Save, Smile } from 'lucide-react';
 import { refleksiSiswaPertanyaan } from '@/data/modul';
 import { listRefleksi, saveRefleksiSiswa } from '@/db/repositories/refleksiRepo';
 import { formatTanggal } from '@/lib/id';
-import { ChoiceGroup } from '@/features/lkpd/components/ChoiceGroup';
+import { ChoiceGroup } from '@/components/ui/choice-group';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';

@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  ClipboardList,
   Lightbulb,
   ShieldCheck,
   Target,
@@ -23,13 +22,6 @@ const quickLinks = [
     title: 'Belajar',
     description: 'Bahan ajar dan skenario Discovery Learning Pertemuan 1 & 2.',
     tone: 'bg-primary-50 text-primary-700',
-  },
-  {
-    to: '/lkpd',
-    icon: ClipboardList,
-    title: 'LKPD Digital',
-    description: 'Kerjakan LKPD 1, LKPD 2, dan studio poster LKPD 3.',
-    tone: 'bg-accent-100 text-accent-700',
   },
   {
     to: '/evaluasi',
@@ -55,7 +47,8 @@ export default function BerandaPage() {
           </h1>
           <CardDescription className="max-w-2xl text-sm leading-relaxed text-accent-100 sm:text-base">
             Aplikasi pembelajaran interaktif tentang lingkungan sekitar dan interaksi sosial di
-            masyarakat. Belajar, mengerjakan LKPD, dan evaluasi langsung dari perangkatmu.
+            masyarakat. Belajar, mengerjakan evaluasi, dan menulis refleksi langsung dari
+            perangkatmu.
           </CardDescription>
           {profile ? (
             <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -71,15 +64,6 @@ export default function BerandaPage() {
             <Link to="/belajar" className={buttonVariants({ variant: 'accent' })}>
               Mulai Belajar
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/lkpd"
-              className={buttonVariants({
-                variant: 'outline',
-                className: 'border-primary-700 bg-transparent text-ink-inverse hover:bg-primary-700',
-              })}
-            >
-              Buka LKPD
             </Link>
           </div>
         </CardHeader>

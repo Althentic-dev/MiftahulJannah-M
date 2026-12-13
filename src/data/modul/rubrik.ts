@@ -1,50 +1,6 @@
 import type { RubrikRow } from '@/data/modul/types';
 
-/** Lampiran D.2–D.4: Kunci LKPD, Rubrik Sikap, dan Rubrik Kinerja. */
-
-export interface KunciLkpd {
-  lkpd: string;
-  kegiatan: string;
-  kunci: string;
-}
-
-export const kunciLkpd: KunciLkpd[] = [
-  {
-    lkpd: 'LKPD 1',
-    kegiatan: 'Kegiatan A',
-    kunci: '1 Alam; 2 Buatan; 3 Alam; 4 Buatan; 5 Buatan',
-  },
-  {
-    lkpd: 'LKPD 1',
-    kegiatan: 'Kegiatan B',
-    kunci:
-      'Jawaban bervariasi, misalnya guru dan murid (belajar-mengajar), penjaga sekolah dan guru (menyapa), siswa dan siswa (bermain bersama). Semua dijawab Ya karena ada kontak dan komunikasi.',
-  },
-  {
-    lkpd: 'LKPD 1',
-    kegiatan: 'Kegiatan C',
-    kunci:
-      '(1) Karena manusia makhluk sosial yang tidak dapat memenuhi kebutuhannya sendiri dan membutuhkan bantuan orang lain. (2) Adanya kontak sosial dan komunikasi.',
-  },
-  {
-    lkpd: 'LKPD 2',
-    kegiatan: 'Kegiatan A',
-    kunci: '1 Asosiatif; 2 Disosiatif; 3 Asosiatif; 4 Disosiatif',
-  },
-  {
-    lkpd: 'LKPD 2',
-    kegiatan: 'Kegiatan B',
-    kunci: 'Kerja bakti desa - b; Membuang sampah sembarangan - a',
-  },
-  {
-    lkpd: 'LKPD 2',
-    kegiatan: 'Kegiatan C',
-    kunci:
-      '(1) Musyawarah untuk mencapai mufakat: semua mendengarkan pendapat, lalu membagi alat secara adil. (2) Contoh: "Menurut saya, alat sebaiknya dibagi rata agar semua teman bisa ikut membersihkan. Bagaimana pendapat kalian?"',
-  },
-];
-
-export const skorLkpd = 'Skor LKPD 1 dan 2 = jumlah jawaban benar : jumlah butir x 100.';
+/** Lampiran D.3–D.4: Rubrik Sikap dan Rubrik Kinerja. */
 
 export const skalaRubrik = [
   'Sangat Baik (4)',

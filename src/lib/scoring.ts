@@ -1,69 +1,8 @@
-import type { InteraksiType, LingkunganType, PgKey } from '@/data/modul/types';
+import type { PgKey } from '@/data/modul/types';
 import { soalPG } from '@/data/modul/evaluasi';
-
-/** Kunci jawaban resmi dari Lampiran D MODUL_AJAR.md. */
-export const KUNCI_LKPD1_A: Record<number, LingkunganType> = {
-  1: 'alam',
-  2: 'buatan',
-  3: 'alam',
-  4: 'buatan',
-  5: 'buatan',
-};
-
-export const KUNCI_LKPD2_A: Record<number, InteraksiType> = {
-  1: 'asosiatif',
-  2: 'disosiatif',
-  3: 'asosiatif',
-  4: 'disosiatif',
-};
-
-export const KUNCI_LKPD2_B = {
-  kegiatan1Dampak: 'b',
-  kegiatan2Dampak: 'a',
-} as const;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
-
-/** LKPD 1 Kegiatan A: Math.round((jumlahBenar / 5) * 100). */
-export function hitungSkorLkpd1KegiatanA(
-  jawaban: Record<number, LingkunganType | null | undefined>,
-): number {
-  const benar = Object.entries(KUNCI_LKPD1_A).filter(
-    ([nomor, kunci]) => jawaban[Number(nomor)] === kunci,
-  ).length;
-  return Math.round((benar / 5) * 100);
-}
-
-/** LKPD 2 Kegiatan A & B: Math.round((jumlahBenar / 6) * 100). */
-export function hitungSkorLkpd2AB(
-  kegiatanA: Record<number, InteraksiType | null | undefined>,
-  kegiatanB: {
-    kegiatan1Dampak: 'a' | 'b' | null | undefined;
-    kegiatan2Dampak: 'a' | 'b' | null | undefined;
-  },
-): number {
-  const benarA = Object.entries(KUNCI_LKPD2_A).filter(
-    ([nomor, kunci]) => kegiatanA[Number(nomor)] === kunci,
-  ).length;
-  const benarB =
-    (kegiatanB.kegiatan1Dampak === KUNCI_LKPD2_B.kegiatan1Dampak ? 1 : 0) +
-    (kegiatanB.kegiatan2Dampak === KUNCI_LKPD2_B.kegiatan2Dampak ? 1 : 0);
-  return Math.round(((benarA + benarB) / 6) * 100);
-}
-
-/** LKPD 3 Poster: Math.round(((s1 + s2 + s3) / 12) * 100). */
-export function hitungNilaiPoster(skor: {
-  kesesuaianTema: number;
-  kreativitasKerapian: number;
-  sloganSkor: number;
-}): number {
-  const total =
-    clamp(skor.kesesuaianTema, 0, 4) +
-    clamp(skor.kreativitasKerapian, 0, 4) +
-    clamp(skor.sloganSkor, 0, 4);
-  return Math.round((total / 12) * 100);
-}
 
 export interface RincianPG {
   id: number;
@@ -114,7 +53,7 @@ export function hitungNilaiKinerja(skor: {
   return Math.round((total / 12) * 100);
 }
 
-/** Rata-rata skor sikap 4 dimensi (1..4) → persentase 0..100. */
+/** Rata-rata skor sikap 4 dimensi (1..4) menjadi persentase 0..100. */
 export function hitungNilaiSikap(skor: {
   beriman: number;
   gotongRoyong: number;

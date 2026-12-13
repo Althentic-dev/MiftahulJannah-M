@@ -17,9 +17,6 @@ export function TindakLanjutPanel() {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm leading-relaxed text-ink-secondary">{rencanaAsesmen.pengayaan}</p>
-          <Link to="/lkpd/3" className={buttonVariants({ variant: 'accent', size: 'sm' })}>
-            Buka Studio Poster LKPD 3
-          </Link>
         </CardContent>
       </Card>
 
@@ -46,9 +43,9 @@ export function TindakLanjutPanel() {
         <CardContent>
           <ol className="grid gap-2 sm:grid-cols-3">
             {[
-              'Cek skor LKPD 1, LKPD 2, dan evaluasi sumatif di tiap profil.',
+              'Cek skor evaluasi sumatif di tiap profil.',
               'Tandai siswa pada rubrik sikap & kinerja, lalu pilih tindak lanjut.',
-              'Arahkan ke Pengayaan (LKPD 3) atau Remedial dengan kartu gambar.',
+              'Arahkan ke Pengayaan (proyek poster) atau Remedial dengan kartu gambar.',
             ].map((langkah, index) => (
               <li key={index} className="flex gap-2 rounded-md bg-subtle p-3 text-sm text-ink-secondary">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-primary-900 text-xs font-bold text-ink-inverse">

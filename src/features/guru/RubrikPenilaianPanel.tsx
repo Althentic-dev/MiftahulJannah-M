@@ -8,7 +8,7 @@ import type { GuruAssessment } from '@/db/database';
 import { getGuruAssessment, saveGuruAssessment } from '@/db/repositories/guruRepo';
 import { hitungNilaiKinerja } from '@/lib/scoring';
 import { useProfile } from '@/features/home/ProfileProvider';
-import { NoProfileNotice } from '@/features/lkpd/components/NoProfileNotice';
+import { NoProfileNotice } from '@/components/feedback/NoProfileNotice';
 import { PageSkeleton } from '@/components/feedback/LoadingSkeleton';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -266,7 +266,7 @@ function RubrikForm({ saved }: { saved: GuruAssessment | undefined }) {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="tuntas">Tuntas</SelectItem>
-                  <SelectItem value="pengayaan">Pengayaan (LKPD 3)</SelectItem>
+                  <SelectItem value="pengayaan">Pengayaan</SelectItem>
                   <SelectItem value="remedial">Remedial</SelectItem>
                 </SelectContent>
               </Select>

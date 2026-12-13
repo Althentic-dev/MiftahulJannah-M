@@ -1,12 +1,4 @@
-import {
-  BookOpen,
-  ClipboardList,
-  GraduationCap,
-  Home,
-  NotebookPen,
-  Settings,
-  Target,
-} from 'lucide-react';
+import { BookOpen, GraduationCap, Home, NotebookPen, Settings, Target } from 'lucide-react';
 
 export interface NavItem {
   to: string;
@@ -18,7 +10,6 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { to: '/', label: 'Beranda', icon: Home, end: true },
   { to: '/belajar', label: 'Belajar', icon: BookOpen },
-  { to: '/lkpd', label: 'LKPD', icon: ClipboardList },
   { to: '/evaluasi', label: 'Evaluasi', icon: Target },
   { to: '/refleksi', label: 'Refleksi & Glosarium', icon: NotebookPen },
 ];

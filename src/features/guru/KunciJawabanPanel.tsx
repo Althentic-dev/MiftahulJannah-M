@@ -1,9 +1,7 @@
 import { BookKey, EyeOff } from 'lucide-react';
-import { evaluasiSumatif, kunciLkpd, rubrikKinerja, skorLkpd } from '@/data/modul';
+import { evaluasiSumatif, rubrikKinerja } from '@/data/modul';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-
-const lkpdGroups = ['LKPD 1', 'LKPD 2'];
 
 export function KunciJawabanPanel() {
   return (
@@ -12,37 +10,16 @@ export function KunciJawabanPanel() {
         <EyeOff className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
         <p>
           <strong>Khusus guru/pendamping.</strong> Jangan menampilkan halaman ini kepada siswa saat
-          mereka sedang mengerjakan LKPD atau evaluasi.
+          mereka sedang mengerjakan evaluasi.
         </p>
       </div>
 
-      {lkpdGroups.map((group) => (
-        <Card key={group}>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <BookKey className="h-4 w-4 text-primary-700" aria-hidden="true" />
-              Kunci {group}
-            </CardTitle>
-            <CardDescription>Lampiran D.2 MODUL_AJAR.md.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {kunciLkpd
-              .filter((item) => item.lkpd === group)
-              .map((item) => (
-                <div key={item.kegiatan} className="rounded-md border border-border p-3">
-                  <Badge variant="indigo">{item.kegiatan}</Badge>
-                  <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink-secondary">
-                    {item.kunci}
-                  </p>
-                </div>
-              ))}
-          </CardContent>
-        </Card>
-      ))}
-
       <Card>
         <CardHeader>
-          <CardTitle>Kunci Evaluasi Sumatif</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <BookKey className="h-4 w-4 text-primary-700" aria-hidden="true" />
+            Kunci Evaluasi Sumatif
+          </CardTitle>
           <CardDescription>Lampiran D.1 MODUL_AJAR.md.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -86,7 +63,6 @@ export function KunciJawabanPanel() {
       <Card variant="callout">
         <CardContent className="space-y-1.5 pt-5 text-sm text-ink">
           <p className="font-bold">Pedoman Penskoran</p>
-          <p>{skorLkpd}</p>
           <p>{evaluasiSumatif.pedomanPenskoran}</p>
           <p>{rubrikKinerja.perhitungan}</p>
         </CardContent>

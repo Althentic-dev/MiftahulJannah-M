@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   BookOpen,
-  ClipboardList,
   GraduationCap,
   Home,
   Menu,
@@ -20,16 +19,9 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 
-const items: Array<{
-  to: string;
-  label: string;
-  icon: typeof Home;
-  end?: boolean;
-  center?: boolean;
-}> = [
+const items = [
   { to: '/', label: 'Beranda', icon: Home, end: true },
   { to: '/belajar', label: 'Belajar', icon: BookOpen },
-  { to: '/lkpd', label: 'LKPD', icon: ClipboardList, center: true },
   { to: '/evaluasi', label: 'Evaluasi', icon: Target },
 ];
 
@@ -48,53 +40,30 @@ export function BottomNav() {
         aria-label="Navigasi utama mobile"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-safe lg:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center px-2">
-          {items.map((item) =>
-            item.center ? (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                aria-label={item.label}
-                className="flex min-h-touch flex-col items-center justify-center gap-0.5"
-              >
-                {({ isActive }) => (
-                  <>
-                    <span
-                      className={cn(
-                        'flex h-11 w-11 -translate-y-3 items-center justify-center rounded-pill bg-accent-600 text-ink-inverse shadow-lg transition-transform',
-                        isActive && 'scale-105 bg-accent-700',
-                      )}
-                    >
-                      <item.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="-mt-2 text-[11px] font-semibold text-ink">{item.label}</span>
-                  </>
-                )}
-              </NavLink>
-            ) : (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  cn(
-                    'flex min-h-touch flex-col items-center justify-center gap-0.5 rounded-md text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600',
-                    isActive ? 'text-primary-900' : 'text-ink-secondary',
-                  )
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <item.icon
-                      className={cn('h-5 w-5', isActive && 'text-primary-700')}
-                      aria-hidden="true"
-                    />
-                    <span>{item.label}</span>
-                  </>
-                )}
-              </NavLink>
-            ),
-          )}
+        <div className="mx-auto grid h-16 max-w-md grid-cols-4 items-center px-2">
+          {items.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  'flex min-h-touch flex-col items-center justify-center gap-0.5 rounded-md text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600',
+                  isActive ? 'text-primary-900' : 'text-ink-secondary',
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={cn('h-5 w-5', isActive && 'text-primary-700')}
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
 
           <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger
