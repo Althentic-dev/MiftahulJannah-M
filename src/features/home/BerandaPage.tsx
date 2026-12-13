@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  Gamepad2,
   Lightbulb,
   ShieldCheck,
   Target,
@@ -22,6 +23,13 @@ const quickLinks = [
     title: 'Belajar',
     description: 'Bahan ajar dan skenario Discovery Learning Pertemuan 1 & 2.',
     tone: 'bg-primary-50 text-primary-700',
+  },
+  {
+    to: '/media',
+    icon: Gamepad2,
+    title: 'Media Digital',
+    description: 'Mini-game, koleksi bintang, dan sertifikat pencapaian.',
+    tone: 'bg-accent-100 text-accent-700',
   },
   {
     to: '/evaluasi',

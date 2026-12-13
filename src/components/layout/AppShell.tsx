@@ -14,7 +14,7 @@ export function AppShell() {
         <Sidebar />
         <div className="min-w-0 flex-1">
           <Header />
-          <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(88px+var(--safe-bottom))] pt-4 md:px-6 md:pt-6 lg:pb-10">
+          <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(88px+var(--safe-bottom))] pt-4 md:px-6 md:pt-6 lg:pb-10 print:max-w-none print:p-0">
             <Suspense fallback={<PageSkeleton />}>
               <Outlet />
             </Suspense>

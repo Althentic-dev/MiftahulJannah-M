@@ -1,4 +1,4 @@
-import { BookOpen, GraduationCap, Home, NotebookPen, Settings, Target } from 'lucide-react';
+import { BookOpen, Gamepad2, GraduationCap, Home, NotebookPen, Settings, Target } from 'lucide-react';
 
 export interface NavItem {
   to: string;
@@ -10,6 +10,7 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { to: '/', label: 'Beranda', icon: Home, end: true },
   { to: '/belajar', label: 'Belajar', icon: BookOpen },
+  { to: '/media', label: 'Media Digital', icon: Gamepad2 },
   { to: '/evaluasi', label: 'Evaluasi', icon: Target },
   { to: '/refleksi', label: 'Refleksi & Glosarium', icon: NotebookPen },
 ];

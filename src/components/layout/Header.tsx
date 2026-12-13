@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-canvas pt-safe">
+    <header className="sticky top-0 z-40 border-b border-border bg-canvas pt-safe print:hidden">
       <div className="flex h-14 items-center gap-3 px-4 md:h-16 md:px-6">
         <div className="md:hidden">
           <Brand compact />

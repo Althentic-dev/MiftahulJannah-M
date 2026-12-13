@@ -9,7 +9,7 @@ export function OfflineBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="flex items-center justify-center gap-2 border-b border-warning bg-warning-bg px-4 py-2 text-center text-xs font-medium text-ink sm:text-sm"
+      className="flex items-center justify-center gap-2 border-b border-warning bg-warning-bg px-4 py-2 text-center text-xs font-medium text-ink sm:text-sm print:hidden"
     >
       <WifiOff className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
       <span>
