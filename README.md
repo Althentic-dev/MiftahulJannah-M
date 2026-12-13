@@ -19,14 +19,10 @@ Aplikasi ini dirancang **100% lokal di browser** (`IndexedDB` via `Dexie.js`, ta
 
 1. **Alur *Discovery Learning* (Pertemuan 1 & 2):** Panduan sintaks pembelajaran lengkap beserta alokasi waktu dan progres ceklis.
 2. **Bahan Ajar Interaktif:** Lingkungan Alam vs Buatan, Syarat Interaksi Sosial, Interaksi Asosiatif vs Disosiatif, Gotong Royong & Musyawarah, serta 4 Jenis Norma Masyarakat.
-3. **LKPD Digital (1, 2, & 3):**
-   - **LKPD 1:** Pengelompokan komponen lingkungan, tabel observasi interaksi sekolah, dan pertanyaan analisis.
-   - **LKPD 2:** Identifikasi interaksi positif/negatif, pencocokan kegiatan-dampak, dan simulasi musyawarah kelas.
-   - **LKPD 3 (Pengayaan):** Studio Poster digital kanvas *"Aksi Gotong Royong Lingkungan Sekitarku"* + Slogan + Rubrik penilaian.
-4. **Evaluasi Sumatif:** 10 soal Pilihan Ganda (koreksi otomatis, bobot 80) + 2 soal Uraian (panduan rubrik, bobot 20) dengan riwayat nilai lokal.
-5. **Mode Guru & Asesmen:** Kunci jawaban LKPD & Evaluasi, Rubrik Sikap (Profil Pelajar Pancasila), Rubrik Kinerja Presentasi/Simulasi, serta Refleksi Siswa & Guru.
-6. **Glosarium & Pustaka:** Pencarian cepat 10 istilah IPAS dan Daftar Pustaka modul.
-7. **Backup Lokal & PWA:** Ekspor/impor data progres dalam format `.json` serta dukungan instalasi offline.
+3. **Evaluasi Sumatif:** 10 soal Pilihan Ganda (koreksi otomatis, bobot 80) + 2 soal Uraian (panduan rubrik, bobot 20) dengan riwayat nilai lokal.
+4. **Mode Guru & Asesmen:** Kunci jawaban Evaluasi, Rubrik Sikap (Profil Pelajar Pancasila), Rubrik Kinerja Presentasi/Simulasi, serta Refleksi Siswa & Guru.
+5. **Glosarium & Pustaka:** Pencarian cepat 10 istilah IPAS dan Daftar Pustaka modul.
+6. **Backup Lokal & PWA:** Ekspor/impor data progres dalam format `.json` serta dukungan instalasi offline.
 
 ---
 

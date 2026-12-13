@@ -28,13 +28,13 @@ npm run pwa:assets   # regenerate PWA PNG/ICO icons from public/favicon.svg
 - On Windows, Vite preview binds to `localhost` (IPv6). Use `http://localhost:4173/MiftahulJannah-M/`; `127.0.0.1` is refused.
 - If E2E reports "Port 4173 is already in use", kill the leftover listener first.
 - Offline/PWA behavior only exists in the production build (`dist/sw.js`); it cannot be verified in the dev server.
-- Tests run in jsdom with `fake-indexeddb/auto` and manual RTL cleanup (`tests/setup.ts`). jsdom has no canvas 2D context, so the LKPD 3 poster must be tested in Playwright, not unit tests.
+- Tests run in jsdom with `fake-indexeddb/auto` and manual RTL cleanup (`tests/setup.ts`).
 
 ## Architecture facts worth knowing
 
 - Entry flow: `src/main.tsx` → `src/app/App.tsx` → `src/app/routes.tsx` (HashRouter with lazy pages). Layout shell is `src/components/layout/AppShell.tsx`.
 - Provider order in `App.tsx`: HashRouter → Tooltip → Toast → Profile → TeacherMode. Any component test for `useProfile`, `useTeacherMode`, or `useToast` must provide the matching providers (or mock them).
-- Persistence is 100% local: IndexedDB `HarmoniSekitarDB` with 9 tables (`src/db/database.ts`), repositories in `src/db/repositories/`, and Zod-validated JSON backup in `src/db/backup.ts`. `localStorage` is limited to `hs_active_profile_id`, `hs_teacher_mode_unlocked`, and `hs_ui_prefs`.
+- Persistence is 100% local: IndexedDB `HarmoniSekitarDB` with 6 tables (`src/db/database.ts`), repositories in `src/db/repositories/`, and Zod-validated JSON backup in `src/db/backup.ts`. `localStorage` is limited to `hs_active_profile_id`, `hs_teacher_mode_unlocked`, and `hs_ui_prefs`.
 - Content is data, not JSX: everything from `docs/MODUL_AJAR.md` lives in `src/data/modul/*`. `tests/unit/data/content.test.ts` asserts counts, keys, and total scenario minutes. Do not paraphrase or edit material text casually.
 - Scoring and answer keys belong in `src/lib/scoring.ts` (fully unit-tested), never duplicated inside pages.
 - Specs live in `docs/`, not the repo root; some README links still point to old root paths.
