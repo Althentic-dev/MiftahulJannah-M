@@ -43,18 +43,19 @@ afterEach(async () => {
   await Dexie.delete(DB_NAME);
 });
 
-describe('migrasi Dexie v1 ke v2', () => {
-  it('menghapus tabel LKPD namun mempertahankan data lain', async () => {
+describe('migrasi Dexie v1 ke skema terbaru', () => {
+  it('menghapus tabel LKPD, menambah gameProgress, dan mempertahankan data lain', async () => {
     await seedLegacyV1();
 
     const upgraded = new HarmoniSekitarDB();
     await upgraded.open();
 
     const tableNames = upgraded.tables.map((table) => table.name);
-    expect(upgraded.verno).toBe(2);
+    expect(upgraded.verno).toBe(3);
     expect(tableNames).not.toContain('lkpd1Submissions');
     expect(tableNames).not.toContain('lkpd2Submissions');
     expect(tableNames).not.toContain('lkpd3Posters');
+    expect(tableNames).toContain('gameProgress');
     expect(tableNames).toEqual(
       expect.arrayContaining([
         'profiles',
