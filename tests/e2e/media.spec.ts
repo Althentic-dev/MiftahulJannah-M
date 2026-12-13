@@ -14,13 +14,12 @@ async function readGlossary(page: Page): Promise<Map<string, string>> {
   return new Map(pairs.map((pair) => [pair.term, pair.definition]));
 }
 
-test('bermain cocokkan pasangan menyimpan bintang setelah reload', async ({ page }) => {
-  await createProfile(page, 'Siti Media');
+test('bermain cocokkan pasangan menyimpan bintang setelah reload', async ({ page }) => {  await createProfile(page, 'Siti Media');
   const glossary = await readGlossary(page);
 
   await gotoRoute(page, '/media');
   await expect(page.getByRole('heading', { name: 'Ruang Bermain & Tantangan' })).toBeVisible();
-  await page.getByRole('link', { name: 'Mainkan' }).click();
+  await gotoRoute(page, '/media/game/matching');
   await expect(page.getByRole('heading', { name: 'Cocokkan Pasangan' })).toBeVisible();
 
   for (let round = 0; round < 6; round += 1) {
@@ -44,4 +43,36 @@ test('bermain cocokkan pasangan menyimpan bintang setelah reload', async ({ page
 
   await page.reload();
   await expect(page.getByText(/1× dimainkan/)).toBeVisible();
+});
+
+test('roda putar dapat diselesaikan tiga putaran', async ({ page }) => {
+  await createProfile(page, 'Budi Roda');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await gotoRoute(page, '/media/game/wheel');
+
+  for (let round = 0; round < 3; round += 1) {
+    await page.getByRole('button', { name: 'Putar roda' }).click();
+    await page.getByTestId('media-option').first().waitFor();
+    await page.getByTestId('media-option').first().click();
+    await page.getByRole('button', { name: 'Periksa Jawaban' }).click();
+    await page
+      .getByRole('button', { name: round === 2 ? 'Selesai' : 'Putar lagi' })
+      .click();
+  }
+
+  await expect(page.getByText(/Skor \d+ dari 100/)).toBeVisible();
+});
+
+test('detektif interaksi dapat diselesaikan', async ({ page }) => {
+  await createProfile(page, 'Rina Detektif');
+  await gotoRoute(page, '/media/game/detective');
+
+  for (let kasus = 0; kasus < 5; kasus += 1) {
+    await page.getByRole('button', { name: 'Asosiatif' }).click();
+    await page
+      .getByRole('button', { name: kasus === 4 ? 'Selesai' : 'Kasus berikutnya' })
+      .click();
+  }
+
+  await expect(page.getByText(/Skor \d+ dari 100/)).toBeVisible();
 });
