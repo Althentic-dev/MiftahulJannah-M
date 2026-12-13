@@ -37,6 +37,7 @@ import {
 } from '@/components/ui/dialog';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
+import { NumberStepper } from '@/components/ui/number-stepper';
 import { Progress } from '@/components/ui/progress';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/components/ui/toast';
@@ -297,18 +298,15 @@ export function EvaluasiForm({ profile }: { profile: StudentProfile | undefined 
                       <p className="whitespace-pre-line">{soal.rincianSkor}</p>
                     </div>
                     <FormField label="Skor mandiri (0–10)" htmlFor={`skor-${key}`}>
-                      <Input
+                      <NumberStepper
                         id={`skor-${key}`}
-                        type="number"
-                        inputMode="numeric"
+                        label="Skor mandiri"
                         min={0}
                         max={10}
                         value={uraianScores[key]}
-                        onChange={(event) => {
-                          const value = Math.max(0, Math.min(10, Number(event.target.value) || 0));
-                          setUraianScores((prev) => ({ ...prev, [key]: value }));
-                        }}
-                        className="max-w-32"
+                        onChange={(value) =>
+                          setUraianScores((prev) => ({ ...prev, [key]: value }))
+                        }
                       />
                     </FormField>
                   </div>
