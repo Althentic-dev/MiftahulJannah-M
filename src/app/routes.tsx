@@ -7,6 +7,8 @@ const BerandaPage = lazy(() => import('@/features/home/BerandaPage'));
 const BelajarPage = lazy(() => import('@/features/belajar/BelajarPage'));
 const MediaHubPage = lazy(() => import('@/features/media/MediaHubPage'));
 const MatchingGamePage = lazy(() => import('@/features/media/MatchingGamePage'));
+const WheelGamePage = lazy(() => import('@/features/media/WheelGamePage'));
+const DetectiveGamePage = lazy(() => import('@/features/media/DetectiveGamePage'));
 const StarCollectionPage = lazy(() => import('@/features/media/StarCollectionPage'));
 const CertificatePage = lazy(() => import('@/features/media/CertificatePage'));
 const EvaluasiPage = lazy(() => import('@/features/evaluasi/EvaluasiPage'));
@@ -23,6 +25,8 @@ export function AppRoutes() {
         <Route path="media">
           <Route index element={<MediaHubPage />} />
           <Route path="game/matching" element={<MatchingGamePage />} />
+          <Route path="game/wheel" element={<WheelGamePage />} />
+          <Route path="game/detective" element={<DetectiveGamePage />} />
           <Route path="bintang" element={<StarCollectionPage />} />
           <Route path="sertifikat" element={<CertificatePage />} />
         </Route>

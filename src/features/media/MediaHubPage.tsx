@@ -6,6 +6,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { StarRating } from '@/components/media/StarRating';
+import { SoundToggle } from '@/components/media/SoundToggle';
 import { useGameProgress } from '@/hooks/useGameProgress';
 import {
   CERTIFICATE_STAR_THRESHOLD,
@@ -89,9 +90,12 @@ export default function MediaHubPage() {
       </Card>
 
       <section aria-labelledby="daftar-game" className="space-y-3">
-        <h2 id="daftar-game" className="font-display text-lg font-bold text-ink">
-          Petualangan Game
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="daftar-game" className="font-display text-lg font-bold text-ink">
+            Petualangan Game
+          </h2>
+          <SoundToggle />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {gameOrder.map((key) => {
             const meta = gameMeta[key];
