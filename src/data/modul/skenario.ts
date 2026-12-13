@@ -16,6 +16,13 @@ export const pertanyaanPemantik: [string, string] = [
   'Apa yang akan terjadi jika di desa kita tidak ada kegiatan kerja bakti atau gotong royong?',
 ];
 
+/** Judul sub-bab skenario dari MODUL_AJAR.md Bagian II.C–D. */
+export const judulPertemuan = {
+  1: 'Mengenal Lingkungan dan Interaksi Sosial',
+  2: 'Bentuk Interaksi dan Gotong Royong',
+} as const;
+
+
 /**
  * Skenario Pertemuan 1 (2 JP = 70 menit).
  * Total 13 tahapan = 70 menit, persis seperti tabel modul.
