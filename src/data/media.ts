@@ -245,3 +245,6 @@ export const detectiveCases: DetectiveCase[] = [
     explanation: 'Mengabaikan aturan mengganggu ketertiban dan dapat memicu konflik.',
   },
 ];
+
+export const QUIZ_QUESTION_COUNT = 8;
+export const quizPool: MediaQuestion[] = wheelSegments.map((segment) => segment.question);

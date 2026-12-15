@@ -33,7 +33,7 @@ export default function MediaHubPage() {
         actions={
           <Badge variant="terracotta">
             <Gamepad2 className="h-3 w-3" aria-hidden="true" />
-            3 tantangan
+            {gameOrder.length} tantangan
           </Badge>
         }
       />
@@ -53,7 +53,7 @@ export default function MediaHubPage() {
           <CardDescription className="text-accent-100">
             {loading
               ? 'Memuat koleksi bintang...'
-              : `${played} dari 3 tantangan pernah dimainkan. Bintang terbaik per game disimpan untuk profil ini.`}
+              : `${played} dari ${gameOrder.length} tantangan pernah dimainkan. Bintang terbaik per game disimpan untuk profil ini.`}
           </CardDescription>
           <div className="rounded-md bg-primary-950 p-2.5">
             <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold text-accent-100">

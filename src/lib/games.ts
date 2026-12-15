@@ -1,9 +1,9 @@
 import type { GameKey, GameProgress } from '@/db/database';
 
-export const GAME_KEYS: GameKey[] = ['wheel', 'detective', 'matching'];
+export const GAME_KEYS: GameKey[] = ['wheel', 'detective', 'matching', 'quiz'];
 export const MAX_STARS_PER_GAME = 3;
 export const MAX_TOTAL_STARS = GAME_KEYS.length * MAX_STARS_PER_GAME;
-export const CERTIFICATE_STAR_THRESHOLD = 6;
+export const CERTIFICATE_STAR_THRESHOLD = 8;
 export const POINTS_PER_STAR = 10;
 
 /** 3 bintang untuk sempurna, 2 untuk minimal 60%, 1 untuk minimal satu benar. */
