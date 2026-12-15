@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectiveCases, matchingPairs, wheelSegments } from '@/data/media';
+import { detectiveCases, matchingPairs, quizPool, wheelSegments } from '@/data/media';
 
 describe('integritas konten Media Digital', () => {
   it('memuat 8 segmen roda dengan kunci jawaban valid', () => {
@@ -23,5 +23,10 @@ describe('integritas konten Media Digital', () => {
   it('memakai 10 istilah glosarium untuk permainan mencocokkan', () => {
     expect(matchingPairs).toHaveLength(10);
     expect(new Set(matchingPairs.map((pair) => pair.id)).size).toBe(10);
+  });
+
+  it('menyediakan 8 soal kuis dari aspek roda putar', () => {
+    expect(quizPool).toHaveLength(8);
+    expect(new Set(quizPool.map((question) => question.id)).size).toBe(8);
   });
 });

@@ -76,3 +76,18 @@ test('detektif interaksi dapat diselesaikan', async ({ page }) => {
 
   await expect(page.getByText(/Skor \d+ dari 100/)).toBeVisible();
 });
+
+test('kuis tantangan dapat diselesaikan', async ({ page }) => {
+  await createProfile(page, 'Bima Kuis');
+  await gotoRoute(page, '/media/kuis');
+
+  for (let soal = 0; soal < 8; soal += 1) {
+    await page.getByTestId('media-option').first().click();
+    await page.getByRole('button', { name: 'Periksa Jawaban' }).click();
+    await page
+      .getByRole('button', { name: soal === 7 ? 'Selesai' : 'Soal berikutnya' })
+      .click();
+  }
+
+  await expect(page.getByText(/Skor \d+ dari 100/)).toBeVisible();
+});
