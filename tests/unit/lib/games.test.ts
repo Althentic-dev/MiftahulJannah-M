@@ -49,7 +49,7 @@ describe('poin dan total bintang', () => {
 
   it('menjumlahkan bintang dari progres', () => {
     expect(sumStars([{ bestStars: 3 }, { bestStars: 1 }, { bestStars: 2 }])).toBe(6);
-    expect(MAX_TOTAL_STARS).toBe(9);
+    expect(MAX_TOTAL_STARS).toBe(12);
   });
 
   it('membuka sertifikat pada ambang bintang', () => {

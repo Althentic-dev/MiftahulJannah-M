@@ -11,7 +11,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-canvas pt-safe print:hidden">
       <div className="flex h-14 items-center gap-3 px-4 md:h-16 md:px-6">
         <div className="md:hidden">
-          <Brand compact />
+          <Brand compact to="/beranda" />
         </div>
         <span className="hidden truncate font-display text-sm font-bold text-ink md:block lg:hidden">
           Harmoni Sekitar

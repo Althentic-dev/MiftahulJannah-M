@@ -8,8 +8,9 @@ export interface NavItem {
 }
 
 export const primaryNav: NavItem[] = [
-  { to: '/', label: 'Beranda', icon: Home, end: true },
+  { to: '/beranda', label: 'Beranda', icon: Home, end: true },
   { to: '/belajar', label: 'Belajar', icon: BookOpen },
+  { to: '/materi', label: 'Materi', icon: BookOpen },
   { to: '/media', label: 'Media Digital', icon: Gamepad2 },
   { to: '/evaluasi', label: 'Evaluasi', icon: Target },
   { to: '/refleksi', label: 'Refleksi & Glosarium', icon: NotebookPen },

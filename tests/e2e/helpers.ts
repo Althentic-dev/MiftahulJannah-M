@@ -8,7 +8,7 @@ export async function gotoRoute(page: Page, route: string) {
 }
 
 export async function createProfile(page: Page, nama = 'Siti Rahma') {
-  await gotoRoute(page, '/');
+  await gotoRoute(page, '/beranda');
   await page.getByRole('button', { name: 'Buat Profil' }).first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();

@@ -14,7 +14,7 @@ export function NoProfileNotice({
       title="Belum ada profil belajar"
       description={description}
       action={
-        <Link to="/" className={buttonVariants({ variant: 'accent' })}>
+        <Link to="/beranda" className={buttonVariants({ variant: 'accent' })}>
           Ke Beranda
         </Link>
       }

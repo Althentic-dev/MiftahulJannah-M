@@ -5,12 +5,13 @@ import { cn } from '@/lib/cn';
 interface BrandProps {
   className?: string;
   compact?: boolean;
+  to?: string;
 }
 
-export function Brand({ className, compact = false }: BrandProps) {
+export function Brand({ className, compact = false, to = '/' }: BrandProps) {
   return (
     <Link
-      to="/"
+      to={to}
       aria-label="Harmoni Sekitar, kembali ke Beranda"
       className={cn('flex min-h-touch items-center gap-2.5 rounded-md', className)}
     >

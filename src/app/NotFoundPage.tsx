@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       title="Halaman tidak ditemukan"
       description="Sepertinya kamu tersesat di luar lingkungan sekitar. Yuk, kembali ke Beranda."
       action={
-        <Link to="/" className={buttonVariants({ variant: 'accent' })}>
+        <Link to="/beranda" className={buttonVariants({ variant: 'accent' })}>
           Kembali ke Beranda
         </Link>
       }

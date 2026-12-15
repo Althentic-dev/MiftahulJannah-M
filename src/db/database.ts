@@ -86,7 +86,7 @@ export interface GuruAssessment {
   updatedAt: string;
 }
 
-export type GameKey = 'wheel' | 'detective' | 'matching';
+export type GameKey = 'wheel' | 'detective' | 'matching' | 'quiz';
 
 export interface GameProgress {
   id: string; // `game_${profileId}_${gameKey}`

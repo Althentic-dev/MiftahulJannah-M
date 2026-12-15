@@ -3,9 +3,12 @@ import { gotoRoute } from './helpers';
 
 const routes = [
   '/',
+  '/beranda',
   '/belajar',
+  '/materi',
   '/media',
   '/media/game/matching',
+  '/media/kuis',
   '/media/bintang',
   '/media/sertifikat',
   '/evaluasi',

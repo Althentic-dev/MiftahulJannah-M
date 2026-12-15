@@ -79,7 +79,7 @@ export default function StarCollectionPage() {
             </p>
           </div>
           <CardDescription className="text-accent-100">
-            {points} poin • {played}/3 tantangan dimainkan
+            {points} poin • {played}/{gameOrder.length} tantangan dimainkan
           </CardDescription>
           <Progress
             value={(totalStars / MAX_TOTAL_STARS) * 100}

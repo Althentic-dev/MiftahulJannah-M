@@ -11,7 +11,7 @@ test('progres, jawaban pemantik, dan profil tetap tersimpan setelah reload', asy
   await page.reload();
   await expect(page.getByRole('button', { name: 'Selesai' }).first()).toBeVisible();
 
-  await gotoRoute(page, '/');
+  await gotoRoute(page, '/beranda');
   await page.getByLabel('Jawabanku').first().fill('Saya melihat sungai dan pasar.');
   await page.getByRole('button', { name: 'Simpan Jawaban' }).first().click();
   await expect(page.getByText('Jawaban pemantik tersimpan').first()).toBeVisible();

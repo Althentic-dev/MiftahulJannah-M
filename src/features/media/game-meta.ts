@@ -1,4 +1,4 @@
-import { Puzzle, RotateCw, Search, type LucideIcon } from 'lucide-react';
+import { Brain, Puzzle, RotateCw, Search, type LucideIcon } from 'lucide-react';
 import type { GameKey } from '@/db/database';
 
 export interface GameMeta {
@@ -9,7 +9,7 @@ export interface GameMeta {
   available: boolean;
 }
 
-export const gameOrder: GameKey[] = ['matching', 'wheel', 'detective'];
+export const gameOrder: GameKey[] = ['matching', 'wheel', 'detective', 'quiz'];
 
 export const gameMeta: Record<GameKey, GameMeta> = {
   matching: {
@@ -31,6 +31,13 @@ export const gameMeta: Record<GameKey, GameMeta> = {
     description: 'Baca petunjuk, lalu tentukan interaksi asosiatif atau disosiatif.',
     icon: Search,
     to: '/media/game/detective',
+    available: true,
+  },
+  quiz: {
+    title: 'Kuis Tantangan',
+    description: 'Delapan soal campuran untuk menguji pemahaman interaksi sosial.',
+    icon: Brain,
+    to: '/media/kuis',
     available: true,
   },
 };

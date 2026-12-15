@@ -109,7 +109,7 @@ const guruAssessmentSchema = z.object({
 const gameProgressSchema = z.object({
   id: z.string().min(1),
   profileId: z.string().min(1),
-  gameKey: z.enum(['wheel', 'detective', 'matching']),
+  gameKey: z.enum(['wheel', 'detective', 'matching', 'quiz']),
   bestStars: z.number().min(0).max(3),
   bestScore: z.number().min(0).max(100),
   plays: z.number().int().min(1),

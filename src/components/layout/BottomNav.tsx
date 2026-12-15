@@ -27,13 +27,14 @@ const items: Array<{
   end?: boolean;
   center?: boolean;
 }> = [
-  { to: '/', label: 'Beranda', icon: Home, end: true },
+  { to: '/beranda', label: 'Beranda', icon: Home, end: true },
   { to: '/belajar', label: 'Belajar', icon: BookOpen },
   { to: '/media', label: 'Media', icon: Gamepad2, center: true },
   { to: '/evaluasi', label: 'Evaluasi', icon: Target },
 ];
 
 const moreItems = [
+  { to: '/materi', label: 'Materi', icon: BookOpen },
   { to: '/refleksi', label: 'Refleksi & Glosarium', icon: NotebookPen },
   { to: '/guru', label: 'Mode Guru', icon: GraduationCap },
   { to: '/pengaturan', label: 'Pengaturan', icon: Settings },
