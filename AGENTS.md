@@ -32,7 +32,7 @@ npm run pwa:assets   # regenerate PWA PNG/ICO icons from public/favicon.svg
 
 ## Architecture facts worth knowing
 
-- Entry flow: `src/main.tsx` → `src/app/App.tsx` → `src/app/routes.tsx` (HashRouter with lazy pages). Layout shell is `src/components/layout/AppShell.tsx`.
+- Entry flow: `src/main.tsx` → `src/app/App.tsx` → `src/app/routes.tsx` (HashRouter with lazy pages). Layout shell is `src/components/layout/AppShell.tsx`. The landing page lives at `/` outside the shell; the dashboard is `/beranda`.
 - Provider order in `App.tsx`: HashRouter → Tooltip → Toast → Profile → TeacherMode. Any component test for `useProfile`, `useTeacherMode`, or `useToast` must provide the matching providers (or mock them).
 - Persistence is 100% local: IndexedDB `HarmoniSekitarDB` with 7 tables (`src/db/database.ts`), repositories in `src/db/repositories/`, and Zod-validated JSON backup in `src/db/backup.ts`. `localStorage` is limited to `hs_active_profile_id`, `hs_teacher_mode_unlocked`, and `hs_ui_prefs`.
 - Content is data, not JSX: everything from `docs/MODUL_AJAR.md` lives in `src/data/modul/*`. `tests/unit/data/content.test.ts` asserts counts, keys, and total scenario minutes. Do not paraphrase or edit material text casually.

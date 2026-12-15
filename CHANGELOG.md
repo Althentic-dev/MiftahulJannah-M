@@ -3,6 +3,19 @@
 Semua perubahan penting pada proyek ini didokumentasikan di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [2.1.0] - 2026-12-15
+
+### Added
+
+- Halaman utama (landing) di `/` dengan quick menu fitur, ringkasan bintang dan poin, input nama petualang, identitas modul, dan tujuan pembelajaran.
+- Halaman Materi di `/materi`.
+- Kuis Tantangan sebagai game keempat. Total bintang menjadi 12 dan sertifikat terbuka pada 8 bintang.
+
+### Changed
+
+- Dashboard Beranda dipindah ke `/beranda`; seluruh tautan navigasi diperbarui.
+- Input nama di landing langsung memperbarui nama profil lokal yang aktif.
+
 ## [2.0.0] - 2026-12-13
 
 ### Added
