@@ -17,7 +17,7 @@ function navLinkClass({ isActive }: { isActive: boolean }) {
 export function Sidebar() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-[260px] shrink-0 flex-col border-r border-border bg-card px-4 py-5 lg:flex print:hidden">
-      <Brand className="px-2" />
+      <Brand className="px-2" to="/beranda" />
 
       <nav aria-label="Navigasi utama" className="mt-6 flex flex-1 flex-col gap-1">
         <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">

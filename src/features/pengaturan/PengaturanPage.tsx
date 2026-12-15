@@ -51,7 +51,7 @@ function ActiveProfileCard() {
         ) : (
           <p className="text-sm text-ink-secondary">Belum ada profil aktif.</p>
         )}
-        <Link to="/" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+        <Link to="/beranda" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
           Kelola di Beranda
         </Link>
       </CardContent>

@@ -40,6 +40,11 @@ export async function updateProfile(id: string, input: ProfileInput): Promise<vo
   await db.profiles.update(id, { ...input, updatedAt: nowIso() });
 }
 
+/** Memperbarui hanya nama profil, dipakai quick start di landing page. */
+export async function renameProfile(id: string, namaSiswa: string): Promise<void> {
+  await db.profiles.update(id, { namaSiswa, updatedAt: nowIso() });
+}
+
 /** Menghapus profil beserta seluruh data turunannya dalam satu transaksi. */
 export async function deleteProfile(id: string): Promise<void> {
   await db.transaction(
